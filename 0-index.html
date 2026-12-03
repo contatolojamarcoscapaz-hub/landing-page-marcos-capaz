@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6f0">
+  <meta name="description" content="Conheça o trabalho do autor Marcos Capaz e descubra uma leitura sobre transformação pessoal e resiliência emocional.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Marcos Capaz — uma leitura para seguir em frente">
+  <meta property="og:description" content="Uma jornada de reflexão, transformação pessoal e resiliência emocional.">
+  <title>Marcos Capaz | Transformação pessoal e resiliência</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf6f0;
+      --paper-deep: #f1e8dc;
+      --ink: #2c1e16;
+      --muted: #68594e;
+      --accent: #c85a17;
+      --accent-dark: #9c3e0c;
+      --gold: #d99b26;
+      --line: #e6d8c6;
+      --white: #fffdf9;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --shadow: 0 18px 55px rgb(65 39 18 / 10%);
+      --radius: 22px;
+      --content: 1160px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .skip-link {
+      position: fixed; z-index: 20; top: 1rem; left: 1rem;
+      padding: .7rem 1rem; background: var(--ink); color: white;
+      border-radius: 8px; transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .container { width: min(var(--content), calc(100% - 3rem)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .55rem;
+      color: var(--accent-dark); font-size: .76rem; font-weight: 800;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 23px; height: 1px; background: var(--gold); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; }
+    h1 { max-width: 700px; margin: 1.15rem 0 1.2rem; font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 1.02; }
+    h2 { margin: .7rem 0 1rem; font-size: clamp(2.1rem, 4vw, 3.35rem); line-height: 1.12; }
+    h3 { margin-bottom: .65rem; font-size: 1.45rem; line-height: 1.2; }
+    .lead { max-width: 610px; color: var(--muted); font-size: clamp(1.05rem, 1.7vw, 1.2rem); }
+    .section { padding: 6.5rem 0; }
+    .section-heading { max-width: 700px; margin-bottom: 2.8rem; }
+    .section-heading p { max-width: 590px; margin-bottom: 0; color: var(--muted); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      min-height: 52px; padding: .85rem 1.25rem; border: 1px solid transparent;
+      border-radius: 999px; background: var(--accent); color: white;
+      font: 700 .95rem/1.2 var(--sans); text-align: center; text-decoration: none;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--accent-dark); box-shadow: 0 9px 22px rgb(156 62 12 / 20%); }
+    .button-secondary { border-color: var(--line); background: transparent; color: var(--ink); }
+    .button-secondary:hover { border-color: var(--gold); background: var(--white); color: var(--ink); box-shadow: none; }
+    .button-light { background: var(--white); color: var(--accent-dark); }
+    .button-light:hover { background: #fff; color: var(--accent-dark); }
+    .placeholder-note { color: var(--muted); font-size: .78rem; line-height: 1.45; }
+
+    .site-header {
+      position: sticky; z-index: 10; top: 0; border-bottom: 1px solid rgb(230 216 198 / 75%);
+      background: rgb(250 246 240 / 94%); backdrop-filter: blur(14px);
+    }
+    .nav-wrap { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .brand { display: inline-flex; flex-direction: column; color: var(--ink); text-decoration: none; line-height: 1.05; }
+    .brand strong { font: 600 1.35rem var(--serif); letter-spacing: -.03em; }
+    .brand span { margin-top: .32rem; color: var(--muted); font-size: .67rem; letter-spacing: .15em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(1rem, 2.3vw, 2rem); margin: 0; padding: 0; list-style: none; }
+    .nav-links a:not(.button) { color: var(--muted); font-size: .87rem; font-weight: 650; text-decoration: none; }
+    .nav-links a:not(.button):hover { color: var(--accent-dark); }
+    .nav-links .button { min-height: 44px; padding: .68rem 1.05rem; font-size: .85rem; }
+    .menu-toggle { display: none; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--ink); cursor: pointer; }
+    .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 18px; height: 2px; margin: auto; background: currentColor; }
+    .menu-toggle span { position: relative; }
+    .menu-toggle span::before, .menu-toggle span::after { position: absolute; left: 0; content: ""; }
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
+
+    .hero { position: relative; overflow: hidden; padding: 5.8rem 0 6.2rem; }
+    .hero::before { position: absolute; top: -180px; right: -140px; width: 600px; height: 600px; border: 1px solid rgb(217 155 38 / 17%); border-radius: 50%; content: ""; }
+    .hero::after { position: absolute; top: -95px; right: -55px; width: 430px; height: 430px; border: 1px solid rgb(217 155 38 / 14%); border-radius: 50%; content: ""; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: clamp(3rem, 8vw, 7rem); }
+    .hero-copy { padding: 1rem 0; }
+    .hero h1 em { color: var(--accent); font-style: normal; }
+    .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; max-width: 650px; margin: 1.8rem 0 .8rem; }
+    .purchase-button { min-height: 76px; flex-direction: column; align-items: flex-start; gap: .28rem; padding: .8rem 1.1rem; border-radius: 15px; text-align: left; }
+    .purchase-button strong { font-size: .96rem; }
+    .purchase-button small { font-size: .76rem; font-weight: 500; opacity: .88; }
+    .purchase-button--pdf { border-color: var(--gold); background: transparent; color: var(--ink); }
+    .purchase-button--pdf:hover { border-color: var(--gold); background: #fff8e9; color: var(--ink); box-shadow: none; }
+    .hero-note { max-width: 475px; margin: .8rem 0 0; }
+    .hero-art { display: grid; min-height: 470px; place-items: center; perspective: 1000px; }
+    .book-scene { position: relative; width: min(100%, 400px); height: 420px; display: grid; place-items: center; }
+    .book-glow { position: absolute; width: 330px; height: 330px; border-radius: 50%; background: radial-gradient(circle, rgb(217 155 38 / 22%), transparent 68%); }
+    .book {
+      position: relative; display: flex; width: 250px; height: 350px; flex-direction: column;
+      justify-content: space-between; padding: 2rem 1.6rem; border: 1px solid #e8c99a;
+      border-radius: 5px 13px 13px 5px; background: linear-gradient(145deg, #6d2e16, #9d481f 55%, #c27937);
+      box-shadow: 22px 24px 28px rgb(48 29 17 / 23%), inset 5px 0 8px rgb(255 255 255 / 10%);
+      color: #fff7e9; transform: rotateY(-16deg) rotateZ(-3deg); transition: transform .45s ease;
+    }
+    .book::before { position: absolute; top: 0; bottom: 0; left: 12px; width: 1px; background: rgb(255 244 219 / 27%); content: ""; }
+    .book:hover { transform: rotateY(-8deg) rotateZ(-1deg) translateY(-5px); }
+    .book-label { font-size: .62rem; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
+    .book-title { margin: auto 0; font: 500 1.8rem/1.12 var(--serif); }
+    .book-title small { display: block; margin-top: 1rem; font: 700 .65rem/1.4 var(--sans); letter-spacing: .15em; text-transform: uppercase; }
+    .book-author { font: 600 1rem var(--serif); }
+    .book-caption { position: absolute; right: 0; bottom: 0; left: 0; text-align: center; }
+    .book-caption p { margin: 0; }
+
+    .benefits { background: var(--white); }
+    .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .benefit-card { min-height: 230px; padding: 1.6rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); transition: transform .2s ease, box-shadow .2s ease; }
+    .benefit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .icon-box { display: grid; width: 46px; height: 46px; margin-bottom: 1.5rem; place-items: center; border: 1px solid #e8c88e; border-radius: 14px; background: #fff8e9; color: var(--accent-dark); font-size: 1.15rem; }
+    .benefit-card p { margin-bottom: 0; color: var(--muted); font-size: .93rem; }
+
+    .author-grid { display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: clamp(3rem, 8vw, 7rem); }
+    .portrait-placeholder { position: relative; display: grid; min-height: 460px; overflow: hidden; place-items: center; border: 1px solid var(--line); border-radius: 180px 180px 28px 28px; background: linear-gradient(150deg, #ead7bd, #f8eddb 52%, #d8b98f); }
+    .portrait-placeholder::before, .portrait-placeholder::after { position: absolute; border: 1px solid rgb(156 62 12 / 18%); border-radius: 50%; content: ""; }
+    .portrait-placeholder::before { width: 290px; height: 290px; }
+    .portrait-placeholder::after { width: 220px; height: 220px; }
+    .portrait-initials { z-index: 1; color: rgb(44 30 22 / 70%); font: 500 5rem var(--serif); }
+    .portrait-caption { position: absolute; z-index: 1; right: 1.2rem; bottom: 1rem; left: 1.2rem; padding: .65rem; border-radius: 10px; background: rgb(250 246 240 / 88%); text-align: center; }
+    .author-copy p { color: var(--muted); }
+    .credential-list { display: grid; gap: .75rem; margin: 1.6rem 0; padding: 0; list-style: none; }
+    .credential-list li { display: flex; align-items: baseline; gap: .75rem; }
+    .credential-list li::before { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); content: ""; }
+    .credential-list strong { color: var(--ink); }
+
+    .testimonials { background: #f1e8dc; }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .testimonial-card { display: flex; min-height: 240px; flex-direction: column; justify-content: space-between; padding: 1.6rem; border: 1px dashed #c9ad8b; border-radius: var(--radius); background: rgb(255 253 249 / 67%); }
+    .quote-mark { color: var(--gold); font: 3.6rem/.8 var(--serif); }
+    .testimonial-card p { margin: 1.2rem 0; color: var(--muted); }
+    .testimonial-card strong { color: var(--accent-dark); font-size: .82rem; }
+    .testimonial-audio-card { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 3rem); padding: clamp(1.4rem, 4vw, 2.5rem); border: 1px solid #d8c09f; border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }
+    .testimonial-art { width: 142px; height: 142px; overflow: hidden; border: 3px solid #e8c88e; border-radius: 50%; background: #fff; }
+    .testimonial-art img { width: 100%; height: 100%; max-width: none; object-fit: none; object-position: center top; }
+    .testimonial-audio-content h3 { margin: .45rem 0 .25rem; }
+    .testimonial-attribution { margin: 0 0 1.2rem; color: var(--muted); }
+    .audio-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .audio-part { min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+    .audio-part p { margin: 0 0 .55rem; font-weight: 750; }
+    .audio-part audio { display: block; width: 100%; }
+
+    .offers { background: var(--white); }
+    .offer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .offer-card { display: flex; flex-direction: column; padding: clamp(1.6rem, 3vw, 2.3rem); border: 1px solid var(--line); border-radius: 26px; background: var(--paper); }
+    .offer-card.featured { border: 2px solid var(--gold); background: #fffaf0; }
+    .offer-tag { align-self: flex-start; margin-bottom: 1rem; padding: .32rem .7rem; border-radius: 999px; background: #f5e4c3; color: var(--accent-dark); font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .offer-card h3 { font-size: 1.8rem; }
+    .offer-card > p { color: var(--muted); }
+    .offer-list { display: grid; gap: .65rem; margin: .5rem 0 1.6rem; padding: 0; list-style: none; }
+    .offer-list li { display: flex; gap: .7rem; color: var(--muted); font-size: .94rem; }
+    .offer-list li::before { color: var(--accent); content: "✓"; font-weight: 800; }
+    .offer-card .button { align-self: flex-start; margin-top: auto; }
+    .offer-disclaimer { margin: 1.4rem 0 0; text-align: center; }
+
+    .faq-list { display: grid; max-width: 850px; gap: .8rem; margin: 0 auto; }
+    .faq-item { border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .faq-item summary { position: relative; padding: 1.15rem 3.2rem 1.15rem 1.25rem; cursor: pointer; font-weight: 750; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { position: absolute; top: 50%; right: 1.25rem; color: var(--accent); content: "+"; font-size: 1.4rem; transform: translateY(-50%); }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-answer { padding: 0 1.25rem 1.15rem; color: var(--muted); }
+    .faq-answer p { margin: 0; }
+
+    .closing { padding: 5.5rem 0; background: #713616; color: #fff8ee; }
+    .closing-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .closing h2 { max-width: 700px; margin: .7rem 0 0; }
+    .closing .eyebrow { color: #f3cf92; }
+    .closing .eyebrow::before { background: var(--gold); }
+    .site-footer { padding: 2.4rem 0; background: #2c1e16; color: #f8eee0; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+    .footer-row p { margin: 0; color: #dbc9b2; font-size: .86rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .footer-links a { color: #f8eee0; font-size: .88rem; text-decoration-color: #b38d67; text-underline-offset: 4px; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr .8fr; gap: 2rem; }
+      .hero-art { min-height: 400px; }
+      .book-scene { transform: scale(.9); }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .author-grid { gap: 3rem; }
+      .portrait-placeholder { min-height: 390px; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 2rem, var(--content)); }
+      .nav-wrap { min-height: 70px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute; top: calc(100% + 1px); right: 0; left: 0;
+        display: none; align-items: stretch; gap: .15rem; padding: .8rem 1rem 1.1rem;
+        border-bottom: 1px solid var(--line); background: var(--paper); box-shadow: 0 12px 20px rgb(44 30 22 / 8%);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a:not(.button) { display: block; padding: .72rem .5rem; }
+      .nav-links .button { margin-top: .35rem; }
+      .hero { padding: 4.2rem 0 4.8rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .hero-actions { grid-template-columns: 1fr; }
+      .purchase-button { width: 100%; }
+      .hero-art { min-height: 375px; }
+      .book-scene { transform: scale(.88); }
+      .section { padding: 4.7rem 0; }
+      .author-grid { grid-template-columns: 1fr; }
+      .portrait-placeholder { min-height: 350px; max-width: 420px; margin-inline: auto; width: 100%; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .testimonial-card { min-height: 190px; }
+      .testimonial-audio-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .audio-parts { width: 100%; grid-template-columns: 1fr; text-align: left; }
+      .offer-grid { grid-template-columns: 1fr; }
+      .closing-inner { align-items: flex-start; flex-direction: column; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 440px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .benefit-card { min-height: 0; }
+      .book-scene { transform: scale(.8); }
+      .hero-art { min-height: 340px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <nav class="container nav-wrap" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Marcos Capaz, início">
+        <strong>Marcos Capaz</strong>
+        <span>Autor &amp; escritor</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+        <span aria-hidden="true"></span>
+      </button>
+      <ul class="nav-links" id="menu-principal">
+        <li><a href="#livro">Sobre o livro</a></li>
+        <li><a href="#autor">Sobre o autor</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#ofertas">Comprar</a></li>
+        <li><a class="button" href="#ofertas">Encontrar meu exemplar <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Uma leitura para a sua jornada</span>
+          <h1 id="hero-title">Toda mudança começa quando você escolhe <em>seguir em frente.</em></h1>
+          <p class="lead">Uma reflexão sobre transformação pessoal e resiliência emocional — para acolher o que você viveu e abrir espaço para o que ainda pode construir.</p>
+          <div class="hero-actions">
+            <a class="button purchase-button" href="https://pay.monetizze.com.br/KTS447675" target="_blank" rel="noopener noreferrer">
+              <strong>Comprar Livro Físico</strong><small>Dados de envio na finalização</small>
+            </a>
+            <a class="button purchase-button purchase-button--pdf" href="https://pay.hotmart.com/W98051797S" target="_blank" rel="noopener noreferrer">
+              <strong>Comprar Versão em PDF</strong><small>Acesso digital na Hotmart</small>
+            </a>
+          </div>
+        </div>
+        <div class="hero-art" id="livro">
+          <div class="book-scene" role="img" aria-label="Representação provisória da capa do livro de Marcos Capaz">
+            <div class="book-glow" aria-hidden="true"></div>
+            <div class="book">
+              <span class="book-label">Capa provisória</span>
+              <p class="book-title">[Título do livro]<small>Substituir pela arte final</small></p>
+              <span class="book-author">Marcos Capaz</span>
+            </div>
+            <div class="book-caption"><p class="placeholder-note">Representação ilustrativa — substituir pela capa oficial.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section benefits" aria-labelledby="benefits-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Sobre o livro</span>
+          <h2 id="benefits-title">Uma pausa para olhar a vida por outro ângulo.</h2>
+          <p>Uma leitura que convida à reflexão, respeitando o tempo e o caminho de cada pessoa.</p>
+        </div>
+        <div class="card-grid">
+          <article class="benefit-card">
+            <span class="icon-box" aria-hidden="true">✦</span>
+            <h3>Autoconhecimento</h3>
+            <p>Abra espaço para perceber suas escolhas, necessidades e possibilidades.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="icon-box" aria-hidden="true">⌁</span>
+            <h3>Resiliência emocional</h3>
+            <p>Reflita sobre maneiras de atravessar desafios com presença e cuidado.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="icon-box" aria-hidden="true">↗</span>
+            <h3>Novos caminhos</h3>
+            <p>Considere outras perspectivas para construir os próximos capítulos da sua história.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="icon-box" aria-hidden="true">♡</span>
+            <h3>Leitura acolhedora</h3>
+            <p>Uma companhia para desacelerar, pensar e retomar a jornada no seu ritmo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="autor" aria-labelledby="author-title">
+      <div class="container author-grid">
+        <div class="portrait-placeholder" role="img" aria-label="Espaço reservado para fotografia oficial de Marcos Capaz">
+          <span class="portrait-initials" aria-hidden="true">MC</span>
+          <span class="portrait-caption placeholder-note">Espaço reservado — inserir foto oficial do autor.</span>
+        </div>
+        <div class="author-copy">
+          <span class="eyebrow">Sobre o autor</span>
+          <h2 id="author-title">Uma escrita sobre transformação e resiliência.</h2>
+          <p>Com formação em Pedagogia e Ciências Contábeis e experiência internacional, Marcos Capaz leva à escrita seu interesse por histórias de transformação e resiliência.</p>
+          <p><strong>Missão como escritor:</strong> [inserir declaração oficial ou autorizada pelo autor].</p>
+          <ul class="credential-list" aria-label="Informações fornecidas sobre o autor">
+            <li><span><strong>Formação:</strong> Pedagogia e Ciências Contábeis</span></li>
+            <li><span><strong>Vivência:</strong> experiência internacional</span></li>
+            <li><span><strong>Propósito:</strong> [inserir missão oficial do autor]</span></li>
+          </ul>
+          <p class="placeholder-note">Substitua ou complemente este texto com a biografia oficial e detalhes autorizados pelo autor.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials" id="depoimentos" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Vozes de leitores</span>
+          <h2 id="testimonials-title">Uma experiência de leitura compartilhada em áudio.</h2>
+          <p>Ouça o depoimento enviado por Graziela, da Bahia.</p>
+        </div>
+        <div class="testimonial-audio-card">
+          <div class="testimonial-art">
+            <img src="arte-graziela.png" alt="Arte associada ao depoimento em áudio" width="142" height="142">
+          </div>
+          <div class="testimonial-audio-content">
+            <span class="eyebrow">Depoimento em áudio</span>
+            <h3>Graziela · Bahia</h3>
+            <p class="testimonial-attribution">Áudio dividido em duas partes.</p>
+            <div class="audio-parts">
+              <div class="audio-part">
+                <p>Parte 1</p>
+                <audio controls preload="metadata" aria-label="Depoimento de Graziela, Bahia — Parte 1">
+                  <source src="depoimento-graziela-parte-1.mp3" type="audio/mpeg">
+                  Seu navegador não oferece suporte à reprodução de áudio.
+                </audio>
+              </div>
+              <div class="audio-part">
+                <p>Parte 2</p>
+                <audio controls preload="metadata" aria-label="Depoimento de Graziela, Bahia — Parte 2">
+                  <source src="depoimento-graziela-parte-2.mp3" type="audio/mpeg">
+                  Seu navegador não oferece suporte à reprodução de áudio.
+                </audio>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section offers" id="ofertas" aria-labelledby="offers-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Escolha como ler</span>
+          <h2 id="offers-title">Sua próxima leitura, no formato que combina com você.</h2>
+          <p>Escolha entre a praticidade do digital e a experiência de ter o livro físico em mãos.</p>
+        </div>
+        <div class="offer-grid">
+          <article class="offer-card">
+            <span class="offer-tag">Leitura digital</span>
+            <h3>E-book</h3>
+            <p>Receba sua leitura em formato digital pela plataforma oficial.</p>
+            <ul class="offer-list">
+              <li>Disponível em formato digital</li>
+              <li>Acesso digital pela Hotmart</li>
+              <li>Consulte as condições no checkout oficial</li>
+            </ul>
+            <a class="button" href="https://pay.hotmart.com/W98051797S" target="_blank" rel="noopener noreferrer">Comprar Versão em PDF <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="offer-card featured">
+            <span class="offer-tag">Edição impressa</span>
+            <h3>Livro físico</h3>
+            <p>Uma edição impressa para acompanhar suas pausas e reflexões.</p>
+            <ul class="offer-list">
+              <li>Envio para todo o Brasil</li>
+              <li>Prazo e valor do frete informados na compra</li>
+              <li>Consulte disponibilidade no checkout oficial</li>
+            </ul>
+            <a class="button" href="https://pay.monetizze.com.br/KTS447675" target="_blank" rel="noopener noreferrer">Comprar Livro Físico <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <p class="placeholder-note offer-disclaimer">Os botões abrem os checkouts em uma nova aba. Consulte as condições e os dados de envio na finalização da compra.</p>
+      </div>
+    </section>
+
+    <section class="section" id="perguntas" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-heading" style="margin-inline:auto;text-align:center">
+          <span class="eyebrow">Dúvidas frequentes</span>
+          <h2 id="faq-title">Informações para escolher com tranquilidade.</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Como funciona o envio do livro físico?</summary>
+            <div class="faq-answer"><p>A edição física é enviada para todo o Brasil. O prazo, o valor do frete e o acompanhamento devem ser confirmados no checkout oficial antes de concluir a compra.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Quais formatos digitais estão disponíveis?</summary>
+            <div class="faq-answer"><p>A opção digital será disponibilizada pela Hotmart ou Kindle. A plataforma, o formato compatível e as instruções de acesso precisam ser confirmados no link oficial de compra.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Quais formas de pagamento posso usar?</summary>
+            <div class="faq-answer"><p>As formas de pagamento dependem da plataforma escolhida e serão exibidas no checkout oficial. Consulte as opções disponíveis antes de finalizar.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Onde encontro o link oficial para comprar?</summary>
+            <div class="faq-answer"><p>Use os botões de compra desta página depois que os links oficiais forem adicionados. No momento, eles são placeholders e ainda não direcionam para um checkout real.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="container closing-inner">
+        <div>
+          <span class="eyebrow">Um novo capítulo pode começar aqui</span>
+          <h2 id="closing-title">Escolha seu formato e reserve um momento para você.</h2>
+        </div>
+        <a class="button button-light" href="#ofertas">Ver opções de leitura <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contato">
+    <div class="container footer-row">
+      <p>© <span id="ano">2026</span> Marcos Capaz. Todos os direitos reservados.</p>
+      <div class="footer-links">
+        <span>@marcoscapaz</span>
+        <a href="https://example.com/substituir-contato">Contato <span class="placeholder-note">(substituir link)</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuButton = document.querySelector(".menu-toggle");
+      var menu = document.getElementById("menu-principal");
+
+      function closeMenu() {
+        menu.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Abrir menu");
+      }
+
+      menuButton.addEventListener("click", function () {
+        var isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menu.classList.toggle("is-open", !isOpen);
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
+      });
+
+      menu.addEventListener("click", function (event) {
+        if (event.target.closest("a")) closeMenu();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+          closeMenu();
+          menuButton.focus();
+        }
+      });
+
+      document.getElementById("ano").textContent = String(new Date().getFullYear());
+    }());
+  </script>
+</body>
+</html>
