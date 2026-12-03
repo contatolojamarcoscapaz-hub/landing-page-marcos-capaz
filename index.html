@@ -113,12 +113,12 @@
     .book-scene { position: relative; width: min(100%, 400px); height: 420px; display: grid; place-items: center; }
     .book-glow { position: absolute; width: 330px; height: 330px; border-radius: 50%; background: radial-gradient(circle, rgb(217 155 38 / 22%), transparent 68%); }
     .book {
-      position: relative; width: 250px; height: 350px; overflow: hidden;
-      border: 1px solid #e8c99a; border-radius: 5px 13px 13px 5px; background: var(--paper-deep);
+      position: relative; width: 310px; height: 310px; overflow: hidden;
+      border: 1px solid #e8c99a; border-radius: 12px; background: var(--paper-deep);
       box-shadow: 22px 24px 28px rgb(48 29 17 / 23%); transform: rotateY(-16deg) rotateZ(-3deg);
       transition: transform .45s ease;
     }
-    .book-cover { width: 100%; height: 100%; max-width: none; object-fit: cover; transform: scale(1.38); }
+    .book-cover { width: 100%; height: 100%; max-width: none; object-fit: contain; }
     .book:hover { transform: rotateY(-8deg) rotateZ(-1deg) translateY(-5px); }
     .book-caption { position: absolute; right: 0; bottom: 0; left: 0; text-align: center; }
     .book-caption p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
