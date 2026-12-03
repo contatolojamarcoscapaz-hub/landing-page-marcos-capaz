@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf6f0">
-  <meta name="description" content="Conheça o trabalho do autor Marcos Capaz e descubra uma leitura sobre transformação pessoal e resiliência emocional.">
+  <meta name="description" content="Conheça Os Ciclos de Deus, de Marcos Capaz. Tempo de Restauração e Renovo.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Marcos Capaz — uma leitura para seguir em frente">
-  <meta property="og:description" content="Uma jornada de reflexão, transformação pessoal e resiliência emocional.">
-  <title>Marcos Capaz | Transformação pessoal e resiliência</title>
+  <meta property="og:title" content="Os Ciclos de Deus — Marcos Capaz">
+  <meta property="og:description" content="Tempo de Restauração e Renovo. Um livro de Marcos Capaz.">
+  <title>Os Ciclos de Deus | Marcos Capaz</title>
   <style>
     :root {
       color-scheme: light;
@@ -113,20 +113,16 @@
     .book-scene { position: relative; width: min(100%, 400px); height: 420px; display: grid; place-items: center; }
     .book-glow { position: absolute; width: 330px; height: 330px; border-radius: 50%; background: radial-gradient(circle, rgb(217 155 38 / 22%), transparent 68%); }
     .book {
-      position: relative; display: flex; width: 250px; height: 350px; flex-direction: column;
-      justify-content: space-between; padding: 2rem 1.6rem; border: 1px solid #e8c99a;
-      border-radius: 5px 13px 13px 5px; background: linear-gradient(145deg, #6d2e16, #9d481f 55%, #c27937);
-      box-shadow: 22px 24px 28px rgb(48 29 17 / 23%), inset 5px 0 8px rgb(255 255 255 / 10%);
-      color: #fff7e9; transform: rotateY(-16deg) rotateZ(-3deg); transition: transform .45s ease;
+      position: relative; width: 250px; height: 350px; overflow: hidden;
+      border: 1px solid #e8c99a; border-radius: 5px 13px 13px 5px; background: var(--paper-deep);
+      box-shadow: 22px 24px 28px rgb(48 29 17 / 23%); transform: rotateY(-16deg) rotateZ(-3deg);
+      transition: transform .45s ease;
     }
-    .book::before { position: absolute; top: 0; bottom: 0; left: 12px; width: 1px; background: rgb(255 244 219 / 27%); content: ""; }
+    .book-cover { width: 100%; height: 100%; max-width: none; object-fit: cover; transform: scale(1.38); }
     .book:hover { transform: rotateY(-8deg) rotateZ(-1deg) translateY(-5px); }
-    .book-label { font-size: .62rem; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
-    .book-title { margin: auto 0; font: 500 1.8rem/1.12 var(--serif); }
-    .book-title small { display: block; margin-top: 1rem; font: 700 .65rem/1.4 var(--sans); letter-spacing: .15em; text-transform: uppercase; }
-    .book-author { font: 600 1rem var(--serif); }
     .book-caption { position: absolute; right: 0; bottom: 0; left: 0; text-align: center; }
-    .book-caption p { margin: 0; }
+    .book-caption p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+    .book-caption strong { color: var(--ink); font-family: var(--serif); font-size: .95rem; }
 
     .benefits { background: var(--white); }
     .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
@@ -136,12 +132,8 @@
     .benefit-card p { margin-bottom: 0; color: var(--muted); font-size: .93rem; }
 
     .author-grid { display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: clamp(3rem, 8vw, 7rem); }
-    .portrait-placeholder { position: relative; display: grid; min-height: 460px; overflow: hidden; place-items: center; border: 1px solid var(--line); border-radius: 180px 180px 28px 28px; background: linear-gradient(150deg, #ead7bd, #f8eddb 52%, #d8b98f); }
-    .portrait-placeholder::before, .portrait-placeholder::after { position: absolute; border: 1px solid rgb(156 62 12 / 18%); border-radius: 50%; content: ""; }
-    .portrait-placeholder::before { width: 290px; height: 290px; }
-    .portrait-placeholder::after { width: 220px; height: 220px; }
-    .portrait-initials { z-index: 1; color: rgb(44 30 22 / 70%); font: 500 5rem var(--serif); }
-    .portrait-caption { position: absolute; z-index: 1; right: 1.2rem; bottom: 1rem; left: 1.2rem; padding: .65rem; border-radius: 10px; background: rgb(250 246 240 / 88%); text-align: center; }
+    .author-photo-frame { height: 460px; overflow: hidden; border: 1px solid var(--line); border-radius: 180px 180px 28px 28px; background: var(--paper-deep); }
+    .author-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
     .author-copy p { color: var(--muted); }
     .credential-list { display: grid; gap: .75rem; margin: 1.6rem 0; padding: 0; list-style: none; }
     .credential-list li { display: flex; align-items: baseline; gap: .75rem; }
@@ -203,7 +195,7 @@
       .book-scene { transform: scale(.9); }
       .card-grid { grid-template-columns: repeat(2, 1fr); }
       .author-grid { gap: 3rem; }
-      .portrait-placeholder { min-height: 390px; }
+      .author-photo-frame { height: 390px; }
     }
     @media (max-width: 700px) {
       .container { width: min(100% - 2rem, var(--content)); }
@@ -225,7 +217,7 @@
       .book-scene { transform: scale(.88); }
       .section { padding: 4.7rem 0; }
       .author-grid { grid-template-columns: 1fr; }
-      .portrait-placeholder { min-height: 350px; max-width: 420px; margin-inline: auto; width: 100%; }
+      .author-photo-frame { height: 350px; max-width: 420px; margin-inline: auto; width: 100%; }
       .testimonial-grid { grid-template-columns: 1fr; }
       .testimonial-card { min-height: 190px; }
       .testimonial-audio-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
@@ -283,14 +275,12 @@
           </div>
         </div>
         <div class="hero-art" id="livro">
-          <div class="book-scene" role="img" aria-label="Representação provisória da capa do livro de Marcos Capaz">
+          <div class="book-scene">
             <div class="book-glow" aria-hidden="true"></div>
             <div class="book">
-              <span class="book-label">Capa provisória</span>
-              <p class="book-title">[Título do livro]<small>Substituir pela arte final</small></p>
-              <span class="book-author">Marcos Capaz</span>
+              <img class="book-cover" src="capa-os-ciclos-de-deus.jpg" alt="Capa do livro Os Ciclos de Deus, de Marcos Capaz. Subtítulo: Tempo de Restauração e Renovo." width="1500" height="2000">
             </div>
-            <div class="book-caption"><p class="placeholder-note">Representação ilustrativa — substituir pela capa oficial.</p></div>
+            <div class="book-caption"><p><strong>Os Ciclos de Deus</strong><br>Tempo de Restauração e Renovo</p></div>
           </div>
         </div>
       </div>
@@ -330,9 +320,8 @@
 
     <section class="section" id="autor" aria-labelledby="author-title">
       <div class="container author-grid">
-        <div class="portrait-placeholder" role="img" aria-label="Espaço reservado para fotografia oficial de Marcos Capaz">
-          <span class="portrait-initials" aria-hidden="true">MC</span>
-          <span class="portrait-caption placeholder-note">Espaço reservado — inserir foto oficial do autor.</span>
+        <div class="author-photo-frame">
+          <img class="author-photo" src="foto-marcos-capaz.jpeg" alt="Marcos Capaz, autor de Os Ciclos de Deus." width="720" height="796" loading="lazy">
         </div>
         <div class="author-copy">
           <span class="eyebrow">Sobre o autor</span>
