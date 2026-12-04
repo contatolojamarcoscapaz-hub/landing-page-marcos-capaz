@@ -94,8 +94,6 @@
     .button-secondary:hover { border-color: var(--gold); background: var(--white); color: var(--ink); box-shadow: none; }
     .button-light { background: var(--white); color: var(--accent-dark); }
     .button-light:hover { background: #fff; color: var(--accent-dark); }
-    .placeholder-note { color: var(--muted); font-size: .78rem; line-height: 1.45; }
-
     .site-header {
       position: sticky; z-index: 10; top: 0; border-bottom: 1px solid rgb(230 216 198 / 75%);
       background: rgb(250 246 240 / 94%); backdrop-filter: blur(14px);
@@ -180,7 +178,7 @@
     .whatsapp-invite h2 { max-width: 650px; margin: 0; font-size: clamp(1.4rem, 2.8vw, 2rem); }
 
     .offers { background: var(--white); }
-    .offer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
     .offer-card { display: flex; flex-direction: column; padding: clamp(1.6rem, 3vw, 2.3rem); border: 1px solid var(--line); border-radius: 26px; background: var(--paper); }
     .offer-card.featured { border: 2px solid var(--gold); background: #fffaf0; }
     .offer-tag { align-self: flex-start; margin-bottom: 1rem; padding: .32rem .7rem; border-radius: 999px; background: #f5e4c3; color: var(--accent-dark); font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
@@ -211,7 +209,7 @@
     .footer-row p { margin: 0; color: #dbc9b2; font-size: .86rem; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
     .footer-links a { color: #f8eee0; font-size: .88rem; text-decoration-color: #b38d67; text-underline-offset: 4px; }
-    .footer-links .cookie-settings { padding: 0; border: 0; background: none; color: #f8eee0; font: inherit; font-size: .88rem; text-decoration: underline; text-decoration-color: #b38d67; text-underline-offset: 4px; cursor: pointer; }
+    .footer-links .cookie-settings, .footer-links .privacy-policy-trigger { padding: 0; border: 0; background: none; color: #f8eee0; font: inherit; font-size: .88rem; text-decoration: underline; text-decoration-color: #b38d67; text-underline-offset: 4px; cursor: pointer; }
     .cookie-consent {
       position: fixed; z-index: 30; right: 1rem; bottom: 1rem; left: 1rem;
       display: flex; max-width: 980px; align-items: center; justify-content: space-between;
@@ -224,6 +222,21 @@
     .cookie-consent strong { display: block; margin-bottom: .2rem; color: var(--ink); }
     .cookie-consent-actions { display: flex; flex: 0 0 auto; gap: .55rem; }
     .cookie-consent-actions button { min-height: 42px; padding: .6rem .9rem; font-size: .82rem; cursor: pointer; }
+    .privacy-modal {
+      width: min(680px, calc(100% - 2rem)); max-height: min(82vh, 760px); overflow: auto;
+      padding: 0; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--white); color: var(--ink); box-shadow: var(--shadow);
+    }
+    .privacy-modal::backdrop { background: rgb(44 30 22 / 62%); backdrop-filter: blur(3px); }
+    .privacy-modal-content { padding: clamp(1.25rem, 4vw, 2.2rem); }
+    .privacy-modal-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    .privacy-modal h2 { margin: 0 0 1.2rem; font-size: clamp(1.8rem, 4vw, 2.4rem); }
+    .privacy-modal h3 { margin: 1.2rem 0 .4rem; font-size: 1.15rem; }
+    .privacy-modal p, .privacy-modal li { color: var(--muted); font-size: .94rem; }
+    .privacy-modal p:last-child { margin-bottom: 0; }
+    .privacy-modal ul { display: grid; gap: .35rem; padding-left: 1.25rem; }
+    .privacy-modal a { color: var(--accent-dark); }
+    .privacy-modal-close { display: grid; flex: 0 0 auto; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 1.3rem; cursor: pointer; }
 
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr .8fr; gap: 2rem; }
@@ -232,6 +245,7 @@
       .card-grid { grid-template-columns: repeat(2, 1fr); }
       .author-grid { gap: 3rem; }
       .author-photo-frame { height: 390px; }
+      .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 700px) {
       .container { width: min(100% - 2rem, var(--content)); }
@@ -278,12 +292,42 @@
 </head>
 <body>
   <aside class="cookie-consent" id="cookie-consent" role="dialog" aria-modal="false" aria-labelledby="cookie-consent-title" hidden>
-    <p><strong id="cookie-consent-title">Privacidade e cookies</strong>O Google Analytics só será carregado se você aceitar. Você pode recusar ou mudar sua escolha a qualquer momento.</p>
+    <p><strong id="cookie-consent-title">Privacidade e cookies</strong>O Google Analytics só será carregado com seu consentimento. Você pode recusar ou mudar sua escolha nas preferências do rodapé.</p>
     <div class="cookie-consent-actions">
       <button class="button button-secondary" id="reject-analytics" type="button">Recusar</button>
-      <button class="button" id="accept-analytics" type="button">Aceitar analytics</button>
+      <button class="button button-secondary" data-open-privacy-policy type="button">Política de Privacidade</button>
+      <button class="button" id="accept-analytics" type="button">Aceitar todos</button>
     </div>
   </aside>
+  <dialog class="privacy-modal" id="privacy-modal" aria-labelledby="privacy-title" aria-describedby="privacy-intro">
+    <div class="privacy-modal-content">
+      <div class="privacy-modal-heading">
+        <div>
+          <span class="eyebrow">Seus dados e escolhas</span>
+          <h2 id="privacy-title">Política de Privacidade</h2>
+        </div>
+        <button class="privacy-modal-close" id="close-privacy-policy" type="button" aria-label="Fechar Política de Privacidade">×</button>
+      </div>
+      <p id="privacy-intro">Esta página usa o Google Analytics 4 somente quando você aceita cookies analíticos. A navegação e a compra continuam disponíveis mesmo se você recusar.</p>
+      <h3>Finalidade</h3>
+      <p>Medir visitas e interações para entender o uso da página e melhorar seu conteúdo. O Analytics não é carregado antes do consentimento.</p>
+      <h3>Dados e eventos</h3>
+      <p>Após o aceite, o Google Analytics pode processar dados técnicos de navegação, como páginas acessadas, navegador, dispositivo e informações de rede, incluindo o endereço IP. Cookies e identificadores pseudônimos podem distinguir visitas e sessões. Os cliques externos medidos incluem o texto do link e a URL sem parâmetros de consulta ou fragmentos. Não enviamos campos preenchidos, nome, e-mail, telefone ou identificador de usuário nos eventos desta página.</p>
+      <h3>Cookies e armazenamento</h3>
+      <p>A escolha de consentimento é guardada no armazenamento local do navegador para lembrar sua preferência. Os cookies e o script do Google Analytics são usados somente após o aceite. Se você recusar, nenhum evento analítico é enviado; também pode alterar ou retirar seu consentimento em “Preferências de cookies” no rodapé.</p>
+      <h3>Compartilhamento e retenção</h3>
+      <p>Os dados analíticos são processados pelo Google Analytics conforme as configurações da propriedade e as políticas do Google. Esta página não vende dados pessoais. A retenção dos dados analíticos segue as configurações aplicáveis à propriedade do Google Analytics.</p>
+      <h3>Seus direitos pela LGPD</h3>
+      <ul>
+        <li>Confirmação do tratamento e acesso aos dados;</li>
+        <li>Correção de dados incompletos, inexatos ou desatualizados;</li>
+        <li>Anonimização, bloqueio ou eliminação, quando aplicável;</li>
+        <li>Portabilidade e informações sobre compartilhamento;</li>
+        <li>Revogação do consentimento, observadas as hipóteses legais de conservação.</li>
+      </ul>
+      <p>Para exercer seus direitos ou tirar dúvidas, contate <a href="mailto:contatolojamarcoscapaz@gmail.com" data-ga-event="contact_click">contatolojamarcoscapaz@gmail.com</a>.</p>
+    </div>
+  </dialog>
   <a class="skip-link" href="#conteudo" data-ga-event="navigation_click" data-ga-target="conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <nav class="container nav-wrap" aria-label="Navegação principal">
@@ -312,10 +356,10 @@
           <h1 id="hero-title">Toda mudança começa quando você escolhe <em>seguir em frente.</em></h1>
           <p class="lead">Uma reflexão sobre transformação pessoal e resiliência emocional — para acolher o que você viveu e abrir espaço para o que ainda pode construir.</p>
           <div class="hero-actions">
-            <a class="button purchase-button" href="https://pay.monetizze.com.br/KTS447675" target="_blank" rel="noopener noreferrer" data-ga-event="purchase_click" data-ga-provider="monetizze">
+            <a class="button purchase-button" href="https://pay.monetizze.com.br/KTS447675" target="_blank" rel="noopener noreferrer">
               <strong>Comprar Livro Físico</strong><small>Dados de envio na finalização</small>
             </a>
-            <a class="button purchase-button purchase-button--pdf" href="https://pay.hotmart.com/W98051797S" target="_blank" rel="noopener noreferrer" data-ga-event="purchase_click" data-ga-provider="hotmart">
+            <a class="button purchase-button purchase-button--pdf" href="https://pay.hotmart.com/W98051797S" target="_blank" rel="noopener noreferrer">
               <strong>Comprar Versão em PDF</strong><small>Acesso digital na Hotmart</small>
             </a>
           </div>
@@ -421,7 +465,7 @@
     <section class="whatsapp-invite" aria-labelledby="whatsapp-invite-title">
       <div class="container whatsapp-invite-inner">
         <h2 id="whatsapp-invite-title">Receba reflexões e devocionais no WhatsApp</h2>
-        <a class="button" href="https://whatsapp.com/channel/0029VanCMeXIt5rrHZR5jn3J" target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click">Entrar no canal</a>
+        <a class="button" href="https://whatsapp.com/channel/0029VanCMeXIt5rrHZR5jn3J" target="_blank" rel="noopener noreferrer">Entrar no canal</a>
       </div>
     </section>
 
@@ -435,28 +479,39 @@
         <div class="offer-grid">
           <article class="offer-card">
             <span class="offer-tag">Leitura digital</span>
-            <h3>E-book</h3>
-            <p>Receba sua leitura em formato digital pela plataforma oficial.</p>
+            <h3>PDF pela Hotmart</h3>
+            <p>Após a confirmação da compra, acesse o PDF e comece a ler imediatamente no celular ou tablet.</p>
             <ul class="offer-list">
-              <li>Disponível em formato digital</li>
-              <li>Acesso digital pela Hotmart</li>
-              <li>Consulte as condições no checkout oficial</li>
+              <li>Arquivo digital em PDF</li>
+              <li>Acesso após a confirmação da compra</li>
+              <li>Leitura imediata em celular ou tablet</li>
             </ul>
-            <a class="button" href="https://pay.hotmart.com/W98051797S" target="_blank" rel="noopener noreferrer" data-ga-event="purchase_click" data-ga-provider="hotmart">Comprar Versão em PDF <span aria-hidden="true">→</span></a>
+            <a class="button" href="https://pay.hotmart.com/W98051797S" target="_blank" rel="noopener noreferrer">Comprar PDF na Hotmart <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="offer-card">
+            <span class="offer-tag">Leitura digital</span>
+            <h3>E-book Kindle</h3>
+            <p>Leia no aplicativo Kindle ou em um dispositivo Kindle, com a praticidade da leitura digital.</p>
+            <ul class="offer-list">
+              <li>E-book disponível na Amazon</li>
+              <li>Leia no aplicativo ou e-reader Kindle</li>
+              <li>Preço e condições exibidos pela Amazon</li>
+            </ul>
+            <a class="button" href="https://www.amazon.com.br/dp/B0DJ5S59ZW?lv=shuf&amp;channelId=520&amp;plpRedirect=mhFallback" target="_blank" rel="noopener noreferrer">Comprar e-book Kindle <span aria-hidden="true">→</span></a>
           </article>
           <article class="offer-card featured">
             <span class="offer-tag">Edição impressa</span>
             <h3>Livro físico</h3>
-            <p>Uma edição impressa para acompanhar suas pausas e reflexões.</p>
+            <p>Uma experiência de leitura impressa para acompanhar suas pausas, destacar trechos e fazer anotações.</p>
             <ul class="offer-list">
-              <li>Envio para todo o Brasil</li>
-              <li>Prazo e valor do frete informados na compra</li>
-              <li>Consulte disponibilidade no checkout oficial</li>
+              <li>Envio pelos Correios ou transportadora</li>
+              <li>Entrega para todo o Brasil</li>
+              <li>Preço, prazo e frete confirmados no checkout</li>
             </ul>
-            <a class="button" href="https://pay.monetizze.com.br/KTS447675" target="_blank" rel="noopener noreferrer" data-ga-event="purchase_click" data-ga-provider="monetizze">Comprar Livro Físico <span aria-hidden="true">→</span></a>
+            <a class="button" href="https://pay.monetizze.com.br/KTS447675" target="_blank" rel="noopener noreferrer">Comprar Livro Físico <span aria-hidden="true">→</span></a>
           </article>
         </div>
-        <p class="placeholder-note offer-disclaimer">Os botões abrem os checkouts em uma nova aba. Consulte as condições e os dados de envio na finalização da compra.</p>
+        <p class="offer-disclaimer">Preços, formas de pagamento, prazo e frete são informados pelo checkout de cada plataforma; nenhum preço é exibido aqui sem confirmação atual.</p>
       </div>
     </section>
 
@@ -469,19 +524,19 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>Como funciona o envio do livro físico?</summary>
-            <div class="faq-answer"><p>A edição física é enviada para todo o Brasil. O prazo, o valor do frete e o acompanhamento devem ser confirmados no checkout oficial antes de concluir a compra.</p></div>
+            <div class="faq-answer"><p>O livro físico é enviado pelos Correios ou por transportadora para todo o Brasil. O prazo, o valor do frete e as condições da compra são informados no checkout da Monetizze.</p></div>
           </details>
           <details class="faq-item">
-            <summary>Quais formatos digitais estão disponíveis?</summary>
-            <div class="faq-answer"><p>A opção digital será disponibilizada pela Hotmart ou Kindle. A plataforma, o formato compatível e as instruções de acesso precisam ser confirmados no link oficial de compra.</p></div>
+            <summary>Quando posso acessar o PDF da Hotmart?</summary>
+            <div class="faq-answer"><p>O PDF fica disponível após a confirmação da compra na Hotmart e pode ser lido imediatamente no celular ou tablet. <a href="https://pay.hotmart.com/W98051797S" target="_blank" rel="noopener noreferrer">Acesse a compra do PDF na Hotmart</a>.</p></div>
           </details>
           <details class="faq-item">
-            <summary>Quais formas de pagamento posso usar?</summary>
-            <div class="faq-answer"><p>As formas de pagamento dependem da plataforma escolhida e serão exibidas no checkout oficial. Consulte as opções disponíveis antes de finalizar.</p></div>
+            <summary>O e-book Kindle está disponível?</summary>
+            <div class="faq-answer"><p>Sim. <em>Os Ciclos de Deus</em> está disponível como e-book Kindle na Amazon. Você pode ler pelo aplicativo Kindle ou em um dispositivo Kindle. <a href="https://www.amazon.com.br/dp/B0DJ5S59ZW?lv=shuf&amp;channelId=520&amp;plpRedirect=mhFallback" target="_blank" rel="noopener noreferrer">Ver o e-book na Amazon</a>.</p></div>
           </details>
           <details class="faq-item">
-            <summary>Onde encontro o link oficial para comprar?</summary>
-            <div class="faq-answer"><p>Use os botões de compra desta página depois que os links oficiais forem adicionados. No momento, eles são placeholders e ainda não direcionam para um checkout real.</p></div>
+            <summary>Onde consulto preços, frete e formas de pagamento?</summary>
+            <div class="faq-answer"><p>Os preços, as formas de pagamento e as condições atualizadas são apresentados no checkout da plataforma escolhida. Para o livro físico, o prazo e o frete também aparecem na finalização da compra; não há preço fixo informado nesta página.</p></div>
           </details>
         </div>
       </div>
@@ -504,8 +559,9 @@
       <div class="footer-links">
         <span>@marcoscapaz</span>
         <a href="mailto:contatolojamarcoscapaz@gmail.com" data-ga-event="contact_click">Contato</a>
-        <a href="https://whatsapp.com/channel/0029VanCMeXIt5rrHZR5jn3J" target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click">Canal WhatsApp</a>
+        <a href="https://whatsapp.com/channel/0029VanCMeXIt5rrHZR5jn3J" target="_blank" rel="noopener noreferrer">Canal WhatsApp</a>
         <button class="cookie-settings" id="cookie-settings" type="button">Preferências de cookies</button>
+        <button class="privacy-policy-trigger" data-open-privacy-policy type="button">Política de Privacidade</button>
       </div>
     </div>
   </footer>
@@ -551,6 +607,8 @@
       var acceptButton = document.getElementById("accept-analytics");
       var rejectButton = document.getElementById("reject-analytics");
       var settingsButton = document.getElementById("cookie-settings");
+      var privacyDialog = document.getElementById("privacy-modal");
+      var closePrivacyButton = document.getElementById("close-privacy-policy");
       var deniedConsent = {
         analytics_storage: "denied",
         ad_storage: "denied",
@@ -563,6 +621,14 @@
         ad_user_data: "denied",
         ad_personalization: "denied"
       };
+      var trackedDomains = [
+        "hotmart.com",
+        "monetizze.com",
+        "monetizze.com.br",
+        "amazon.com.br",
+        "amazon.com",
+        "whatsapp.com"
+      ];
 
       function readConsent() {
         try {
@@ -592,7 +658,11 @@
           analyticsLoading = false;
           analyticsReady = true;
           window.gtag("js", new Date());
-          window.gtag("config", window.ga4MeasurementId);
+          window.gtag("config", window.ga4MeasurementId, { send_page_view: false });
+          window.gtag("event", "page_view", {
+            page_location: window.location.origin + window.location.pathname,
+            page_title: document.title
+          });
         }, function () {
           analyticsLoading = false;
           window.dataLayer.length = 0;
@@ -642,18 +712,52 @@
         showBanner();
         acceptButton.focus();
       });
+      function openPrivacyPolicy() {
+        privacyDialog.showModal();
+      }
+
+      var privacyPolicyButtons = document.querySelectorAll("[data-open-privacy-policy]");
+      for (var buttonIndex = 0; buttonIndex < privacyPolicyButtons.length; buttonIndex += 1) {
+        privacyPolicyButtons[buttonIndex].addEventListener("click", openPrivacyPolicy);
+      }
+      closePrivacyButton.addEventListener("click", function () {
+        privacyDialog.close();
+      });
       window.addEventListener("online", loadAnalytics);
 
       document.addEventListener("click", function (event) {
-        var link = event.target.closest && event.target.closest("[data-ga-event]");
+        var link = event.target.closest && event.target.closest("a[href]");
         if (!link) return;
 
+        var destination;
+        try {
+          destination = new URL(link.href);
+        } catch (error) {
+          return;
+        }
+
+        var hostname = destination.hostname.toLowerCase();
+        var isTrackedOutbound = trackedDomains.some(function (domain) {
+          return hostname === domain || hostname.slice(-(domain.length + 1)) === "." + domain;
+        });
+
+        if (isTrackedOutbound) {
+          var linkText = (link.textContent || "").replace(/\s+/g, " ").trim();
+          if (!linkText) linkText = link.getAttribute("aria-label") || link.getAttribute("title") || "";
+          sendEvent("outbound_click", {
+            link_text: linkText.slice(0, 120),
+            link_url: destination.origin + destination.pathname,
+            link_domain: hostname
+          });
+          return;
+        }
+
+        var eventName = link.getAttribute("data-ga-event");
+        if (!eventName) return;
         var parameters = {};
-        var provider = link.getAttribute("data-ga-provider");
         var target = link.getAttribute("data-ga-target");
-        if (provider) parameters.provider = provider;
         if (target) parameters.navigation_target = target;
-        sendEvent(link.getAttribute("data-ga-event"), parameters);
+        sendEvent(eventName, parameters);
       });
 
       var audioPlayers = document.querySelectorAll("audio[data-ga-audio-part]");
