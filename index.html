@@ -126,17 +126,21 @@
     .purchase-button--pdf { border-color: var(--gold); background: transparent; color: var(--ink); }
     .purchase-button--pdf:hover { border-color: var(--gold); background: #fff8e9; color: var(--ink); box-shadow: none; }
     .hero-note { max-width: 475px; margin: .8rem 0 0; }
-    .hero-art { display: grid; min-height: 470px; place-items: center; perspective: 1000px; }
-    .book-scene { position: relative; width: min(100%, 400px); height: 420px; display: grid; place-items: center; }
-    .book-glow { position: absolute; width: 330px; height: 330px; border-radius: 50%; background: radial-gradient(circle, rgb(217 155 38 / 22%), transparent 68%); }
+    .hero-art { position: relative; display: grid; min-height: 470px; place-items: center; perspective: 1200px; }
+    .hero-art::before { position: absolute; width: min(94%, 370px); height: 350px; border-radius: 50%; background: radial-gradient(ellipse at center, #dfc7a8 0%, #c9a783 43%, rgb(201 167 131 / 0%) 74%); content: ""; }
+    .book-scene { position: relative; z-index: 1; display: grid; width: min(100%, 380px); height: 440px; place-items: center; }
+    .book-glow { position: absolute; width: 330px; height: 330px; border-radius: 50%; background: radial-gradient(circle, rgb(156 101 55 / 20%), rgb(217 155 38 / 9%) 46%, transparent 72%); }
     .book {
-      position: relative; width: 340px; height: 254px; overflow: hidden;
-      border: 1px solid #e8c99a; border-radius: 12px; background: var(--paper-deep);
-      box-shadow: 22px 24px 28px rgb(48 29 17 / 23%); transform: rotateY(-16deg) rotateZ(-3deg);
+      position: relative; width: min(72%, 270px); aspect-ratio: 1595 / 1600; overflow: visible;
+      border: 0; border-radius: 5px 8px 8px 5px; background: #4b3020;
+      box-shadow: 20px 24px 30px rgb(48 29 17 / 28%); transform: rotateY(-20deg) rotateZ(-2deg);
+      transform-style: preserve-3d;
       transition: transform .45s ease;
     }
-    .book-cover { width: 100%; height: 100%; max-width: none; object-fit: cover; }
-    .book:hover { transform: rotateY(-8deg) rotateZ(-1deg) translateY(-5px); }
+    .book::before { position: absolute; z-index: -1; inset: 4px -11px -5px 10px; border: 1px solid #b6a384; border-radius: 0 7px 7px 0; background: repeating-linear-gradient(0deg, #f7f0e2 0 2px, #e0d4bd 2px 3px); box-shadow: 8px 13px 15px rgb(48 29 17 / 20%); content: ""; transform: translateZ(-9px); }
+    .book::after { position: absolute; inset: 0 auto 0 0; width: 14px; border-right: 1px solid rgb(255 255 255 / 20%); border-radius: 5px 0 0 5px; background: linear-gradient(90deg, rgb(43 27 17 / 68%), rgb(67 39 22 / 24%), transparent); content: ""; }
+    .book-cover { display: block; width: 100%; height: 100%; max-width: none; border-radius: 5px 8px 8px 5px; object-fit: contain; }
+    .book:hover { transform: rotateY(-14deg) rotateZ(-1deg) translateY(-4px); }
     .book-caption { position: absolute; right: 0; bottom: 0; left: 0; text-align: center; }
     .book-caption p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
     .book-caption strong { color: var(--ink); font-family: var(--serif); font-size: .95rem; }
@@ -244,7 +248,7 @@
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr .8fr; gap: 2rem; }
       .hero-art { min-height: 400px; }
-      .book-scene { transform: scale(.9); }
+      .book-scene { height: 410px; }
       .card-grid { grid-template-columns: repeat(2, 1fr); }
       .author-grid { gap: 3rem; }
       .author-photo-frame { height: 390px; }
@@ -266,8 +270,8 @@
       .hero-grid { grid-template-columns: 1fr; gap: 1rem; }
       .hero-actions { grid-template-columns: 1fr; }
       .purchase-button { width: 100%; }
-      .hero-art { min-height: 375px; }
-      .book-scene { transform: scale(.88); }
+      .hero-art { min-height: 420px; }
+      .book-scene { height: 400px; }
       .section { padding: 4.7rem 0; }
       .author-grid { grid-template-columns: 1fr; }
       .author-photo-frame { height: 350px; max-width: 420px; margin-inline: auto; width: 100%; }
@@ -285,11 +289,12 @@
     @media (max-width: 440px) {
       .card-grid { grid-template-columns: 1fr; }
       .benefit-card { min-height: 0; }
-      .book-scene { transform: scale(.8); }
-      .hero-art { min-height: 340px; }
+      .book-scene { height: 380px; }
+      .hero-art { min-height: 390px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .book, .book:hover { transform: rotateY(-20deg) rotateZ(-2deg); transition: none; }
     }
   </style>
 </head>
@@ -371,7 +376,7 @@
           <div class="book-scene">
             <div class="book-glow" aria-hidden="true"></div>
             <div class="book">
-              <img class="book-cover" src="capa-os-ciclos-de-deus-v2.jpg" alt="Capa do livro Os Ciclos de Deus, de Marcos Capaz. Subtítulo: Tempo de Restauração e Renovo." width="1200" height="896">
+              <img class="book-cover" src="capa-os-ciclos-de-deus-v2.jpg" alt="Capa do livro Os Ciclos de Deus, de Marcos Capaz. Subtítulo: Tempo de Restauração e Renovo." width="1595" height="1600">
             </div>
             <div class="book-caption"><p><strong>Os Ciclos de Deus</strong><br>Tempo de Restauração e Renovo</p></div>
           </div>
