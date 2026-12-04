@@ -9,6 +9,25 @@
   <meta property="og:title" content="Os Ciclos de Deus — Marcos Capaz">
   <meta property="og:description" content="Tempo de Restauração e Renovo. Um livro de Marcos Capaz.">
   <title>Os Ciclos de Deus | Marcos Capaz</title>
+  <script>
+    window.ga4MeasurementId = "G-V73KNG3857";
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
+    });
+    window.loadGa4Script = function (onLoad, onError) {
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + window.ga4MeasurementId;
+      script.onload = onLoad;
+      script.onerror = onError;
+      document.head.appendChild(script);
+    };
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -192,6 +211,19 @@
     .footer-row p { margin: 0; color: #dbc9b2; font-size: .86rem; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
     .footer-links a { color: #f8eee0; font-size: .88rem; text-decoration-color: #b38d67; text-underline-offset: 4px; }
+    .footer-links .cookie-settings { padding: 0; border: 0; background: none; color: #f8eee0; font: inherit; font-size: .88rem; text-decoration: underline; text-decoration-color: #b38d67; text-underline-offset: 4px; cursor: pointer; }
+    .cookie-consent {
+      position: fixed; z-index: 30; right: 1rem; bottom: 1rem; left: 1rem;
+      display: flex; max-width: 980px; align-items: center; justify-content: space-between;
+      gap: 1.25rem; margin-inline: auto; padding: 1rem 1.2rem;
+      border: 1px solid var(--line); border-radius: 16px; background: var(--white);
+      box-shadow: 0 12px 40px rgb(44 30 22 / 20%);
+    }
+    .cookie-consent[hidden] { display: none; }
+    .cookie-consent p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .cookie-consent strong { display: block; margin-bottom: .2rem; color: var(--ink); }
+    .cookie-consent-actions { display: flex; flex: 0 0 auto; gap: .55rem; }
+    .cookie-consent-actions button { min-height: 42px; padding: .6rem .9rem; font-size: .82rem; cursor: pointer; }
 
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr .8fr; gap: 2rem; }
@@ -230,6 +262,8 @@
       .offer-grid { grid-template-columns: 1fr; }
       .closing-inner { align-items: flex-start; flex-direction: column; }
       .footer-row { align-items: flex-start; flex-direction: column; }
+      .cookie-consent { align-items: stretch; flex-direction: column; gap: .8rem; }
+      .cookie-consent-actions { flex-wrap: wrap; }
     }
     @media (max-width: 440px) {
       .card-grid { grid-template-columns: 1fr; }
@@ -243,10 +277,17 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <aside class="cookie-consent" id="cookie-consent" role="dialog" aria-modal="false" aria-labelledby="cookie-consent-title" hidden>
+    <p><strong id="cookie-consent-title">Privacidade e cookies</strong>O Google Analytics só será carregado se você aceitar. Você pode recusar ou mudar sua escolha a qualquer momento.</p>
+    <div class="cookie-consent-actions">
+      <button class="button button-secondary" id="reject-analytics" type="button">Recusar</button>
+      <button class="button" id="accept-analytics" type="button">Aceitar analytics</button>
+    </div>
+  </aside>
+  <a class="skip-link" href="#conteudo" data-ga-event="navigation_click" data-ga-target="conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <nav class="container nav-wrap" aria-label="Navegação principal">
-      <a class="brand" href="#inicio" aria-label="Marcos Capaz, início">
+      <a class="brand" href="#inicio" aria-label="Marcos Capaz, início" data-ga-event="navigation_click" data-ga-target="inicio">
         <strong>Marcos Capaz</strong>
         <span>Autor &amp; escritor</span>
       </a>
@@ -254,11 +295,11 @@
         <span aria-hidden="true"></span>
       </button>
       <ul class="nav-links" id="menu-principal">
-        <li><a href="#livro">Sobre o livro</a></li>
-        <li><a href="#autor">Sobre o autor</a></li>
-        <li><a href="#depoimentos">Depoimentos</a></li>
-        <li><a href="#ofertas">Comprar</a></li>
-        <li><a class="button" href="#ofertas">Encontrar meu exemplar <span aria-hidden="true">→</span></a></li>
+        <li><a href="#livro" data-ga-event="navigation_click" data-ga-target="livro">Sobre o livro</a></li>
+        <li><a href="#autor" data-ga-event="navigation_click" data-ga-target="autor">Sobre o autor</a></li>
+        <li><a href="#depoimentos" data-ga-event="navigation_click" data-ga-target="depoimentos">Depoimentos</a></li>
+        <li><a href="#ofertas" data-ga-event="navigation_click" data-ga-target="ofertas">Comprar</a></li>
+        <li><a class="button" href="#ofertas" data-ga-event="navigation_click" data-ga-target="ofertas">Encontrar meu exemplar <span aria-hidden="true">→</span></a></li>
       </ul>
     </nav>
   </header>
@@ -271,10 +312,10 @@
           <h1 id="hero-title">Toda mudança começa quando você escolhe <em>seguir em frente.</em></h1>
           <p class="lead">Uma reflexão sobre transformação pessoal e resiliência emocional — para acolher o que você viveu e abrir espaço para o que ainda pode construir.</p>
           <div class="hero-actions">
-            <a class="button purchase-button" href="https://pay.monetizze.com.br/KTS447675" target="_blank" rel="noopener noreferrer">
+            <a class="button purchase-button" href="https://pay.monetizze.com.br/KTS447675" target="_blank" rel="noopener noreferrer" data-ga-event="purchase_click" data-ga-provider="monetizze">
               <strong>Comprar Livro Físico</strong><small>Dados de envio na finalização</small>
             </a>
-            <a class="button purchase-button purchase-button--pdf" href="https://pay.hotmart.com/W98051797S" target="_blank" rel="noopener noreferrer">
+            <a class="button purchase-button purchase-button--pdf" href="https://pay.hotmart.com/W98051797S" target="_blank" rel="noopener noreferrer" data-ga-event="purchase_click" data-ga-provider="hotmart">
               <strong>Comprar Versão em PDF</strong><small>Acesso digital na Hotmart</small>
             </a>
           </div>
@@ -359,14 +400,14 @@
             <div class="audio-parts">
               <div class="audio-part">
                 <p>Parte 1</p>
-                <audio controls preload="metadata" aria-label="Depoimento de Graziela, Bahia — Parte 1">
+                <audio controls preload="metadata" aria-label="Depoimento de Graziela, Bahia — Parte 1" data-ga-audio-part="1">
                   <source src="1-depoimento-graziela-parte-1.mp3" type="audio/mpeg">
                   Seu navegador não oferece suporte à reprodução de áudio.
                 </audio>
               </div>
               <div class="audio-part">
                 <p>Parte 2</p>
-                <audio controls preload="metadata" aria-label="Depoimento de Graziela, Bahia — Parte 2">
+                <audio controls preload="metadata" aria-label="Depoimento de Graziela, Bahia — Parte 2" data-ga-audio-part="2">
                   <source src="2-depoimento-graziela-parte-2.mp3" type="audio/mpeg">
                   Seu navegador não oferece suporte à reprodução de áudio.
                 </audio>
@@ -380,7 +421,7 @@
     <section class="whatsapp-invite" aria-labelledby="whatsapp-invite-title">
       <div class="container whatsapp-invite-inner">
         <h2 id="whatsapp-invite-title">Receba reflexões e devocionais no WhatsApp</h2>
-        <a class="button" href="https://whatsapp.com/channel/0029VanCMeXIt5rrHZR5jn3J" target="_blank" rel="noopener noreferrer">Entrar no canal</a>
+        <a class="button" href="https://whatsapp.com/channel/0029VanCMeXIt5rrHZR5jn3J" target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click">Entrar no canal</a>
       </div>
     </section>
 
@@ -401,7 +442,7 @@
               <li>Acesso digital pela Hotmart</li>
               <li>Consulte as condições no checkout oficial</li>
             </ul>
-            <a class="button" href="https://pay.hotmart.com/W98051797S" target="_blank" rel="noopener noreferrer">Comprar Versão em PDF <span aria-hidden="true">→</span></a>
+            <a class="button" href="https://pay.hotmart.com/W98051797S" target="_blank" rel="noopener noreferrer" data-ga-event="purchase_click" data-ga-provider="hotmart">Comprar Versão em PDF <span aria-hidden="true">→</span></a>
           </article>
           <article class="offer-card featured">
             <span class="offer-tag">Edição impressa</span>
@@ -412,7 +453,7 @@
               <li>Prazo e valor do frete informados na compra</li>
               <li>Consulte disponibilidade no checkout oficial</li>
             </ul>
-            <a class="button" href="https://pay.monetizze.com.br/KTS447675" target="_blank" rel="noopener noreferrer">Comprar Livro Físico <span aria-hidden="true">→</span></a>
+            <a class="button" href="https://pay.monetizze.com.br/KTS447675" target="_blank" rel="noopener noreferrer" data-ga-event="purchase_click" data-ga-provider="monetizze">Comprar Livro Físico <span aria-hidden="true">→</span></a>
           </article>
         </div>
         <p class="placeholder-note offer-disclaimer">Os botões abrem os checkouts em uma nova aba. Consulte as condições e os dados de envio na finalização da compra.</p>
@@ -452,7 +493,7 @@
           <span class="eyebrow">Um novo capítulo pode começar aqui</span>
           <h2 id="closing-title">Escolha seu formato e reserve um momento para você.</h2>
         </div>
-        <a class="button button-light" href="#ofertas">Ver opções de leitura <span aria-hidden="true">→</span></a>
+        <a class="button button-light" href="#ofertas" data-ga-event="navigation_click" data-ga-target="ofertas">Ver opções de leitura <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
@@ -462,8 +503,9 @@
       <p>© <span id="ano">2026</span> Marcos Capaz. Todos os direitos reservados.</p>
       <div class="footer-links">
         <span>@marcoscapaz</span>
-        <a href="mailto:contatolojamarcoscapaz@gmail.com">Contato</a>
-        <a href="https://whatsapp.com/channel/0029VanCMeXIt5rrHZR5jn3J" target="_blank" rel="noopener noreferrer">Canal WhatsApp</a>
+        <a href="mailto:contatolojamarcoscapaz@gmail.com" data-ga-event="contact_click">Contato</a>
+        <a href="https://whatsapp.com/channel/0029VanCMeXIt5rrHZR5jn3J" target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click">Canal WhatsApp</a>
+        <button class="cookie-settings" id="cookie-settings" type="button">Preferências de cookies</button>
       </div>
     </div>
   </footer>
@@ -498,6 +540,130 @@
       });
 
       document.getElementById("ano").textContent = String(new Date().getFullYear());
+    }());
+
+    (function () {
+      var consentKey = "mc-ga4-consent";
+      var consent = null;
+      var analyticsLoading = false;
+      var analyticsReady = false;
+      var banner = document.getElementById("cookie-consent");
+      var acceptButton = document.getElementById("accept-analytics");
+      var rejectButton = document.getElementById("reject-analytics");
+      var settingsButton = document.getElementById("cookie-settings");
+      var deniedConsent = {
+        analytics_storage: "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied"
+      };
+      var acceptedConsent = {
+        analytics_storage: "granted",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied"
+      };
+
+      function readConsent() {
+        try {
+          return window.localStorage.getItem(consentKey);
+        } catch (error) {
+          console.warn("A preferência de cookies não pôde ser lida; o Analytics continuará desativado.", error);
+          return null;
+        }
+      }
+
+      function saveConsent(value) {
+        try {
+          window.localStorage.setItem(consentKey, value);
+        } catch (error) {
+          console.warn("A preferência de cookies não pôde ser salva e valerá somente nesta página.", error);
+        }
+      }
+
+      function loadAnalytics() {
+        if (consent !== "accepted" || navigator.onLine === false || analyticsLoading || analyticsReady) return;
+
+        analyticsLoading = true;
+        window.gtag("consent", "default", deniedConsent);
+        window.gtag("consent", "update", acceptedConsent);
+
+        window.loadGa4Script(function () {
+          analyticsLoading = false;
+          analyticsReady = true;
+          window.gtag("js", new Date());
+          window.gtag("config", window.ga4MeasurementId);
+        }, function () {
+          analyticsLoading = false;
+          window.dataLayer.length = 0;
+          console.warn("O Google Analytics não pôde ser carregado; os eventos não serão enviados.");
+        });
+      }
+
+      function showBanner() {
+        banner.hidden = false;
+      }
+
+      function chooseConsent(value) {
+        consent = value;
+        saveConsent(value);
+        banner.hidden = true;
+        if (value === "accepted") {
+          if (analyticsLoading || analyticsReady) {
+            window.gtag("consent", "update", acceptedConsent);
+          } else {
+            loadAnalytics();
+          }
+        } else if (analyticsLoading || analyticsReady) {
+          window.gtag("consent", "update", deniedConsent);
+        }
+      }
+
+      function sendEvent(name, parameters) {
+        if (consent !== "accepted" || !analyticsReady || navigator.onLine === false) return;
+        window.gtag("event", name, parameters);
+      }
+
+      consent = readConsent();
+      if (consent === "accepted") {
+        loadAnalytics();
+      } else if (consent !== "rejected") {
+        consent = null;
+        showBanner();
+      }
+
+      acceptButton.addEventListener("click", function () {
+        chooseConsent("accepted");
+      });
+      rejectButton.addEventListener("click", function () {
+        chooseConsent("rejected");
+      });
+      settingsButton.addEventListener("click", function () {
+        showBanner();
+        acceptButton.focus();
+      });
+      window.addEventListener("online", loadAnalytics);
+
+      document.addEventListener("click", function (event) {
+        var link = event.target.closest && event.target.closest("[data-ga-event]");
+        if (!link) return;
+
+        var parameters = {};
+        var provider = link.getAttribute("data-ga-provider");
+        var target = link.getAttribute("data-ga-target");
+        if (provider) parameters.provider = provider;
+        if (target) parameters.navigation_target = target;
+        sendEvent(link.getAttribute("data-ga-event"), parameters);
+      });
+
+      var audioPlayers = document.querySelectorAll("audio[data-ga-audio-part]");
+      for (var index = 0; index < audioPlayers.length; index += 1) {
+        audioPlayers[index].addEventListener("play", function () {
+          sendEvent("audio_play", {
+            audio_part: this.getAttribute("data-ga-audio-part")
+          });
+        });
+      }
     }());
   </script>
 </body>
