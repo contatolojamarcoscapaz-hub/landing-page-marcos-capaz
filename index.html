@@ -236,6 +236,32 @@
     .privacy-modal ul { display: grid; gap: .35rem; padding-left: 1.25rem; }
     .privacy-modal a { color: var(--accent-dark); }
     .privacy-modal-close { display: grid; flex: 0 0 auto; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 1.3rem; cursor: pointer; }
+    .delivery-modal {
+      width: min(760px, calc(100% - 2rem)); max-height: min(88vh, 820px); overflow: auto;
+      padding: 0; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--white); color: var(--ink); box-shadow: var(--shadow);
+    }
+    .delivery-modal::backdrop { background: rgb(44 30 22 / 62%); backdrop-filter: blur(3px); }
+    .delivery-modal-content { padding: clamp(1.25rem, 4vw, 2.2rem); }
+    .delivery-modal-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    .delivery-modal h2 { margin: 0 0 .65rem; font-size: clamp(1.8rem, 4vw, 2.4rem); }
+    .delivery-intro { margin-bottom: 1.3rem; color: var(--muted); font-size: .94rem; }
+    .delivery-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .delivery-field { display: grid; min-width: 0; gap: .35rem; color: var(--ink); font-size: .9rem; font-weight: 700; }
+    .delivery-field--full { grid-column: 1 / -1; }
+    .delivery-field input {
+      width: 100%; min-height: 48px; padding: .7rem .8rem; border: 1px solid #cdbda8;
+      border-radius: 10px; background: #fff; color: var(--ink); font: 400 1rem/1.3 var(--sans);
+    }
+    .delivery-field input::placeholder { color: #817264; }
+    .delivery-field input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .delivery-consent { display: flex; align-items: flex-start; gap: .65rem; margin: 1.2rem 0; color: var(--muted); font-size: .9rem; }
+    .delivery-consent input { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; margin: .15rem 0 0; accent-color: var(--accent); }
+    .delivery-status { min-height: 1.5em; margin: 0 0 .8rem; color: var(--muted); font-size: .9rem; }
+    .delivery-status[data-state="error"] { color: #9c2f20; font-weight: 700; }
+    .delivery-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; }
+    .delivery-actions button { cursor: pointer; }
+    .delivery-actions button:disabled { cursor: wait; opacity: .65; }
 
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr .8fr; gap: 2rem; }
@@ -277,6 +303,10 @@
       .footer-row { align-items: flex-start; flex-direction: column; }
       .cookie-consent { align-items: stretch; flex-direction: column; gap: .8rem; }
       .cookie-consent-actions { flex-wrap: wrap; }
+      .delivery-fields { grid-template-columns: 1fr; }
+      .delivery-field--full { grid-column: auto; }
+      .delivery-actions { flex-direction: column-reverse; }
+      .delivery-actions button { width: 100%; }
     }
     @media (max-width: 440px) {
       .card-grid { grid-template-columns: 1fr; }
@@ -313,6 +343,8 @@
       <p>Medir visitas e interações para entender o uso da página e melhorar seu conteúdo. O Analytics não é carregado antes do consentimento.</p>
       <h3>Dados e eventos</h3>
       <p>Após o aceite, o Google Analytics pode processar dados técnicos de navegação, como páginas acessadas, navegador, dispositivo e informações de rede, incluindo o endereço IP. Cookies e identificadores pseudônimos podem distinguir visitas e sessões. Os cliques externos medidos incluem o texto do link e a URL sem parâmetros de consulta ou fragmentos. Não enviamos campos preenchidos, nome, e-mail, telefone ou identificador de usuário nos eventos desta página.</p>
+      <h3>Dados para entrega do livro físico</h3>
+      <p>Se você solicitar o livro físico, os dados de nome, WhatsApp e endereço serão enviados ao Formspree somente após sua autorização explícita. Eles serão usados exclusivamente para organizar a entrega e entrar em contato sobre esta compra; não são enviados ao Google Analytics. O processamento e a retenção do envio também seguem as práticas e configurações do Formspree.</p>
       <h3>Cookies e armazenamento</h3>
       <p>A escolha de consentimento é guardada no armazenamento local do navegador para lembrar sua preferência. Os cookies e o script do Google Analytics são usados somente após o aceite. Se você recusar, nenhum evento analítico é enviado; também pode alterar ou retirar seu consentimento em “Preferências de cookies” no rodapé.</p>
       <h3>Compartilhamento e retenção</h3>
@@ -326,6 +358,58 @@
         <li>Revogação do consentimento, observadas as hipóteses legais de conservação.</li>
       </ul>
       <p>Para exercer seus direitos ou tirar dúvidas, contate <a href="mailto:contatolojamarcoscapaz@gmail.com" data-ga-event="contact_click">contatolojamarcoscapaz@gmail.com</a>.</p>
+    </div>
+  </dialog>
+  <dialog class="delivery-modal" id="delivery-modal" aria-labelledby="delivery-title" aria-describedby="delivery-intro">
+    <div class="delivery-modal-content">
+      <div class="delivery-modal-heading">
+        <div>
+          <span class="eyebrow">Livro físico</span>
+          <h2 id="delivery-title">Dados para entrega</h2>
+        </div>
+        <button class="privacy-modal-close" id="close-delivery-modal" type="button" aria-label="Fechar dados para entrega">×</button>
+      </div>
+      <p class="delivery-intro" id="delivery-intro">Preencha o endereço para organizar a entrega. Seus dados serão enviados com sua autorização para processar o pedido e entrar em contato sobre esta compra.</p>
+      <form id="delivery-form" action="https://formspree.io/f/xljngwdj" method="post">
+        <div class="delivery-fields">
+          <label class="delivery-field delivery-field--full" for="delivery-name">Nome completo
+            <input id="delivery-name" name="nome_completo" type="text" autocomplete="name" maxlength="120" required autofocus>
+          </label>
+          <label class="delivery-field" for="delivery-whatsapp">WhatsApp
+            <input id="delivery-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" pattern="[0-9()+. -]{10,24}" title="Informe um telefone com DDD." placeholder="(11) 99999-9999" required>
+          </label>
+          <label class="delivery-field" for="delivery-zip">CEP
+            <input id="delivery-zip" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" pattern="[0-9]{5}-?[0-9]{3}" title="Informe um CEP válido com 8 números." placeholder="00000-000" required>
+          </label>
+          <label class="delivery-field delivery-field--full" for="delivery-street">Rua
+            <input id="delivery-street" name="rua" type="text" autocomplete="address-line1" maxlength="160" required>
+          </label>
+          <label class="delivery-field" for="delivery-number">Número
+            <input id="delivery-number" name="numero" type="text" inputmode="text" autocomplete="on" maxlength="30" required>
+          </label>
+          <label class="delivery-field" for="delivery-complement">Complemento (opcional)
+            <input id="delivery-complement" name="complemento" type="text" autocomplete="address-line2" maxlength="100">
+          </label>
+          <label class="delivery-field" for="delivery-neighborhood">Bairro
+            <input id="delivery-neighborhood" name="bairro" type="text" autocomplete="address-level3" maxlength="100" required>
+          </label>
+          <label class="delivery-field" for="delivery-city">Cidade
+            <input id="delivery-city" name="cidade" type="text" autocomplete="address-level2" maxlength="100" required>
+          </label>
+          <label class="delivery-field" for="delivery-state">Estado (UF)
+            <input id="delivery-state" name="estado" type="text" autocomplete="address-level1" maxlength="2" pattern="[A-Za-z]{2}" title="Informe a sigla de duas letras do estado." placeholder="SP" required>
+          </label>
+        </div>
+        <label class="delivery-consent" for="delivery-consent">
+          <input id="delivery-consent" name="autorizacao_entrega" type="checkbox" value="autorizado" required>
+          <span>Autorizo o envio e o uso destes dados somente para organizar a entrega do livro e entrar em contato sobre esta compra.</span>
+        </label>
+        <p class="delivery-status" id="delivery-status" role="status" aria-live="polite"></p>
+        <div class="delivery-actions">
+          <button class="button button-secondary" id="cancel-delivery" type="button">Voltar</button>
+          <button class="button" id="submit-delivery" type="submit">Enviar dados e continuar ao pagamento</button>
+        </div>
+      </form>
     </div>
   </dialog>
   <a class="skip-link" href="#conteudo" data-ga-event="navigation_click" data-ga-target="conteudo">Pular para o conteúdo</a>
@@ -356,9 +440,9 @@
           <h1 id="hero-title">Toda mudança começa quando você escolhe <em>seguir em frente.</em></h1>
           <p class="lead">Uma reflexão sobre transformação pessoal e resiliência emocional — para acolher o que você viveu e abrir espaço para o que ainda pode construir.</p>
           <div class="hero-actions">
-            <a class="button purchase-button" href="https://mpago.la/14LLatB" target="_blank" rel="noopener noreferrer">
+            <button class="button purchase-button" type="button" data-open-delivery-form aria-haspopup="dialog">
               <strong>Comprar Livro Físico</strong><small>Dados de envio na finalização</small>
-            </a>
+            </button>
             <a class="button purchase-button purchase-button--pdf" href="https://pay.hotmart.com/W98051797S" target="_blank" rel="noopener noreferrer">
               <strong>Comprar Versão em PDF</strong><small>Acesso digital na Hotmart</small>
             </a>
@@ -515,7 +599,7 @@
               <li>Entrega para todo o Brasil</li>
               <li>Preço, prazo e frete confirmados no checkout</li>
             </ul>
-            <a class="button" href="https://mpago.la/14LLatB" target="_blank" rel="noopener noreferrer">Comprar Livro Físico <span aria-hidden="true">→</span></a>
+            <button class="button" type="button" data-open-delivery-form aria-haspopup="dialog">Comprar Livro Físico <span aria-hidden="true">→</span></button>
           </article>
         </div>
         <p class="offer-disclaimer">Preços, formas de pagamento, prazo e frete são informados pelo checkout de cada plataforma; nenhum preço é exibido aqui sem confirmação atual.</p>
@@ -616,6 +700,13 @@
       var settingsButton = document.getElementById("cookie-settings");
       var privacyDialog = document.getElementById("privacy-modal");
       var closePrivacyButton = document.getElementById("close-privacy-policy");
+      var deliveryDialog = document.getElementById("delivery-modal");
+      var deliveryForm = document.getElementById("delivery-form");
+      var deliveryStatus = document.getElementById("delivery-status");
+      var submitDeliveryButton = document.getElementById("submit-delivery");
+      var closeDeliveryButton = document.getElementById("close-delivery-modal");
+      var cancelDeliveryButton = document.getElementById("cancel-delivery");
+      var deliverySubmitting = false;
       var deniedConsent = {
         analytics_storage: "denied",
         ad_storage: "denied",
@@ -701,6 +792,91 @@
         if (consent !== "accepted" || !analyticsReady || navigator.onLine === false) return;
         window.gtag("event", name, parameters);
       }
+
+      function resetDeliveryForm() {
+        deliveryForm.reset();
+        deliveryStatus.textContent = "";
+        deliveryStatus.removeAttribute("data-state");
+        deliveryForm.removeAttribute("aria-busy");
+        submitDeliveryButton.disabled = false;
+        closeDeliveryButton.disabled = false;
+        cancelDeliveryButton.disabled = false;
+        deliverySubmitting = false;
+      }
+
+      function openDeliveryForm() {
+        resetDeliveryForm();
+        deliveryDialog.showModal();
+        sendEvent("physical_order_form_open", {});
+      }
+
+      var deliveryTriggers = document.querySelectorAll("[data-open-delivery-form]");
+      for (var deliveryTriggerIndex = 0; deliveryTriggerIndex < deliveryTriggers.length; deliveryTriggerIndex += 1) {
+        deliveryTriggers[deliveryTriggerIndex].addEventListener("click", openDeliveryForm);
+      }
+
+      function closeDeliveryForm() {
+        if (!deliverySubmitting) deliveryDialog.close();
+      }
+
+      closeDeliveryButton.addEventListener("click", closeDeliveryForm);
+      cancelDeliveryButton.addEventListener("click", closeDeliveryForm);
+      deliveryDialog.addEventListener("cancel", function (event) {
+        if (deliverySubmitting) event.preventDefault();
+      });
+
+      deliveryForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (deliverySubmitting) return;
+
+        deliverySubmitting = true;
+        submitDeliveryButton.disabled = true;
+        closeDeliveryButton.disabled = true;
+        cancelDeliveryButton.disabled = true;
+        deliveryForm.setAttribute("aria-busy", "true");
+        deliveryStatus.removeAttribute("data-state");
+        deliveryStatus.textContent = "Enviando seus dados com segurança...";
+
+        var formData = new FormData(deliveryForm);
+        formData.set("estado", formData.get("estado").trim().toUpperCase());
+        formData.set("_subject", "Dados para entrega do livro Os Ciclos de Deus");
+        formData.set("_page", window.location.origin + window.location.pathname);
+        formData.set("_timestamp", new Date().toISOString());
+
+        var paymentRedirectStarted = false;
+        var paymentUrl = "https://mpago.la/14LLatB";
+        var redirectTimeout = window.setTimeout(function () {
+          paymentRedirectStarted = true;
+          deliveryStatus.textContent = "O envio está demorando. Abrindo o pagamento...";
+          window.location.assign(paymentUrl);
+        }, 5000);
+
+        window.fetch(deliveryForm.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: formData,
+          keepalive: true
+        }).then(function (response) {
+          if (!response.ok) throw new Error("Delivery form submission failed.");
+          if (paymentRedirectStarted) return;
+
+          window.clearTimeout(redirectTimeout);
+          paymentRedirectStarted = true;
+          sendEvent("physical_order_form_submit", {});
+          window.location.assign(paymentUrl);
+        }).catch(function () {
+          if (paymentRedirectStarted) return;
+
+          window.clearTimeout(redirectTimeout);
+          deliverySubmitting = false;
+          submitDeliveryButton.disabled = false;
+          closeDeliveryButton.disabled = false;
+          cancelDeliveryButton.disabled = false;
+          deliveryForm.removeAttribute("aria-busy");
+          deliveryStatus.dataset.state = "error";
+          deliveryStatus.textContent = "Não foi possível enviar os dados de entrega. Verifique sua conexão e tente novamente. Você não foi encaminhado ao pagamento.";
+        });
+      });
 
       consent = readConsent();
       if (consent === "accepted") {
