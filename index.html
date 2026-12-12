@@ -19,6 +19,15 @@
       ad_user_data: "denied",
       ad_personalization: "denied"
     });
+    (function () {
+      var url = new URL(window.location.href);
+      var candidate = url.searchParams.get("gclid") || "";
+      window.pendingAttributionGclid = /^[A-Za-z0-9._~-]{1,256}$/.test(candidate) ? candidate : "";
+      if (url.searchParams.has("gclid")) {
+        url.searchParams.delete("gclid");
+        window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+      }
+    }());
     window.loadGa4Script = function (onLoad, onError) {
       var script = document.createElement("script");
       script.async = true;
@@ -219,7 +228,9 @@
     .cookie-consent[hidden] { display: none; }
     .cookie-consent p { margin: 0; color: var(--muted); font-size: .88rem; }
     .cookie-consent strong { display: block; margin-bottom: .2rem; color: var(--ink); }
-    .cookie-consent-actions { display: flex; flex: 0 0 auto; gap: .55rem; }
+    .attribution-consent { display: flex; max-width: 360px; align-items: flex-start; gap: .55rem; color: var(--muted); font-size: .82rem; line-height: 1.4; }
+    .attribution-consent input { flex: 0 0 auto; width: 1rem; height: 1rem; margin: .15rem 0 0; accent-color: var(--accent); }
+    .cookie-consent-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: .55rem; }
     .cookie-consent-actions button { min-height: 42px; padding: .6rem .9rem; font-size: .82rem; cursor: pointer; }
     .privacy-modal {
       width: min(680px, calc(100% - 2rem)); max-height: min(82vh, 760px); overflow: auto;
@@ -303,6 +314,7 @@
       .footer-row { align-items: flex-start; flex-direction: column; }
       .cookie-consent { align-items: stretch; flex-direction: column; gap: .8rem; }
       .cookie-consent-actions { flex-wrap: wrap; }
+      .attribution-consent { max-width: none; }
       .delivery-fields { grid-template-columns: 1fr; }
       .delivery-field--full { grid-column: auto; }
       .delivery-actions { flex-direction: column-reverse; }
@@ -322,11 +334,16 @@
 </head>
 <body>
   <aside class="cookie-consent" id="cookie-consent" role="dialog" aria-modal="false" aria-labelledby="cookie-consent-title" hidden>
-    <p><strong id="cookie-consent-title">Privacidade e cookies</strong>O Google Analytics só será carregado com seu consentimento. Você pode recusar ou mudar sua escolha nas preferências do rodapé.</p>
+    <p><strong id="cookie-consent-title">Privacidade e cookies</strong>O Google Analytics só será carregado com seu consentimento. A atribuição de anúncios é uma escolha separada e opcional; você pode mudar suas preferências no rodapé.</p>
+    <label class="attribution-consent" for="ad-attribution-consent">
+      <input id="ad-attribution-consent" type="checkbox">
+      <span>Permitir o uso do identificador de clique para atribuição de anúncios (opcional, separado do Analytics).</span>
+    </label>
     <div class="cookie-consent-actions">
-      <button class="button button-secondary" id="reject-analytics" type="button">Recusar</button>
+      <button class="button button-secondary" id="reject-analytics" type="button">Recusar Analytics</button>
       <button class="button button-secondary" data-open-privacy-policy type="button">Política de Privacidade</button>
-      <button class="button" id="accept-analytics" type="button">Aceitar todos</button>
+      <button class="button button-secondary" id="save-ad-attribution" type="button">Salvar opção de anúncios</button>
+      <button class="button" id="accept-analytics" type="button">Aceitar Analytics</button>
     </div>
   </aside>
   <dialog class="privacy-modal" id="privacy-modal" aria-labelledby="privacy-title" aria-describedby="privacy-intro">
@@ -343,6 +360,8 @@
       <p>Medir visitas e interações para entender o uso da página e melhorar seu conteúdo. O Analytics não é carregado antes do consentimento.</p>
       <h3>Dados e eventos</h3>
       <p>Após o aceite, o Google Analytics pode processar dados técnicos de navegação, como páginas acessadas, navegador, dispositivo e informações de rede, incluindo o endereço IP. Cookies e identificadores pseudônimos podem distinguir visitas e sessões. Os cliques externos medidos incluem o texto do link e a URL sem parâmetros de consulta ou fragmentos. Não enviamos campos preenchidos, nome, e-mail, telefone ou identificador de usuário nos eventos desta página.</p>
+      <h3>Atribuição opcional de anúncios</h3>
+      <p>Separadamente do Analytics, você pode autorizar o uso do identificador de clique GCLID para atribuição de anúncios. Com essa escolha explícita, ele pode ficar armazenado neste navegador por até 90 dias e ser enviado ao Formspree junto ao formulário de entrega do livro físico para relacionar o contato à origem do anúncio. Sem essa autorização, o GCLID não é persistido nem enviado pelo formulário. Ele não é incluído nos eventos do Google Analytics nem na URL de pagamento. O identificador de clique não confirma que um pagamento foi aprovado.</p>
       <h3>Dados para entrega do livro físico</h3>
       <p>Se você solicitar o livro físico, os dados de nome, WhatsApp e endereço serão enviados ao Formspree somente após sua autorização explícita. Eles serão usados exclusivamente para organizar a entrega e entrar em contato sobre esta compra; não são enviados ao Google Analytics. O processamento e a retenção do envio também seguem as práticas e configurações do Formspree.</p>
       <h3>Cookies e armazenamento</h3>
@@ -441,7 +460,7 @@
           <p class="lead">Uma reflexão sobre transformação pessoal e resiliência emocional — para acolher o que você viveu e abrir espaço para o que ainda pode construir.</p>
           <div class="hero-actions">
             <button class="button purchase-button" type="button" data-open-delivery-form aria-haspopup="dialog">
-              <strong>Comprar Livro Físico</strong><small>Dados de envio na finalização</small>
+              <strong>Comprar Livro Físico</strong><small>Informe o endereço antes de pagar</small>
             </button>
             <a class="button purchase-button purchase-button--pdf" href="https://pay.hotmart.com/W98051797S" target="_blank" rel="noopener noreferrer">
               <strong>Comprar Versão em PDF</strong><small>Acesso digital na Hotmart</small>
@@ -691,12 +710,20 @@
 
     (function () {
       var consentKey = "mc-ga4-consent";
+      var attributionConsentKey = "mc-ad-attribution-consent";
+      var gclidStorageKey = "mc-gclid-attribution";
+      var gclidRetentionMs = 90 * 24 * 60 * 60 * 1000;
       var consent = null;
+      var attributionConsent = null;
+      var pendingGclidCandidate = sanitizeGclid(window.pendingAttributionGclid);
+      var sessionGclid = "";
       var analyticsLoading = false;
       var analyticsReady = false;
       var banner = document.getElementById("cookie-consent");
       var acceptButton = document.getElementById("accept-analytics");
       var rejectButton = document.getElementById("reject-analytics");
+      var attributionCheckbox = document.getElementById("ad-attribution-consent");
+      var saveAttributionButton = document.getElementById("save-ad-attribution");
       var settingsButton = document.getElementById("cookie-settings");
       var privacyDialog = document.getElementById("privacy-modal");
       var closePrivacyButton = document.getElementById("close-privacy-policy");
@@ -707,14 +734,9 @@
       var closeDeliveryButton = document.getElementById("close-delivery-modal");
       var cancelDeliveryButton = document.getElementById("cancel-delivery");
       var deliverySubmitting = false;
+      var deliveryOrderId = null;
       var deniedConsent = {
         analytics_storage: "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied"
-      };
-      var acceptedConsent = {
-        analytics_storage: "granted",
         ad_storage: "denied",
         ad_user_data: "denied",
         ad_personalization: "denied"
@@ -728,6 +750,12 @@
         "amazon.com",
         "whatsapp.com"
       ];
+
+      window.pendingAttributionGclid = "";
+
+      function sanitizeGclid(value) {
+        return typeof value === "string" && /^[A-Za-z0-9._~-]{1,256}$/.test(value) ? value : "";
+      }
 
       function readConsent() {
         try {
@@ -746,12 +774,92 @@
         }
       }
 
+      function readAttributionConsent() {
+        try {
+          var value = window.localStorage.getItem(attributionConsentKey);
+          return value === "accepted" || value === "rejected" ? value : null;
+        } catch (error) {
+          console.warn("A preferência de atribuição não pôde ser lida; o GCLID não será persistido.", error);
+          return null;
+        }
+      }
+
+      function saveAttributionConsent(value) {
+        try {
+          window.localStorage.setItem(attributionConsentKey, value);
+        } catch (error) {
+          console.warn("A preferência de atribuição não pôde ser salva neste navegador.", error);
+        }
+      }
+
+      function removeStoredGclid() {
+        sessionGclid = "";
+        try {
+          window.localStorage.removeItem(gclidStorageKey);
+        } catch (error) {
+          console.warn("O identificador de atribuição não pôde ser removido do armazenamento local.", error);
+        }
+      }
+
+      function capturePendingGclid() {
+        if (attributionConsent !== "accepted" || !pendingGclidCandidate) return;
+
+        var gclid = pendingGclidCandidate;
+        pendingGclidCandidate = "";
+        try {
+          window.localStorage.setItem(gclidStorageKey, JSON.stringify({
+            value: gclid,
+            expiresAt: Date.now() + gclidRetentionMs
+          }));
+          sessionGclid = "";
+        } catch (error) {
+          sessionGclid = gclid;
+          console.warn("O identificador de atribuição não pôde ser persistido neste navegador.", error);
+        }
+      }
+
+      function getStoredGclid() {
+        if (attributionConsent !== "accepted") return "";
+
+        try {
+          var stored = window.localStorage.getItem(gclidStorageKey);
+          if (!stored) return sessionGclid;
+
+          var record = JSON.parse(stored);
+          var value = sanitizeGclid(record.value);
+          if (!value || !Number.isFinite(record.expiresAt) || record.expiresAt <= Date.now()) {
+            window.localStorage.removeItem(gclidStorageKey);
+            sessionGclid = "";
+            return "";
+          }
+
+          sessionGclid = value;
+          return value;
+        } catch (error) {
+          console.warn("O identificador de atribuição não pôde ser lido do armazenamento local.", error);
+          return sessionGclid;
+        }
+      }
+
+      function googleConsentState() {
+        return {
+          analytics_storage: consent === "accepted" ? "granted" : "denied",
+          ad_storage: attributionConsent === "accepted" ? "granted" : "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied"
+        };
+      }
+
+      function updateGoogleConsent() {
+        window.gtag("consent", "update", googleConsentState());
+      }
+
       function loadAnalytics() {
         if (consent !== "accepted" || navigator.onLine === false || analyticsLoading || analyticsReady) return;
 
         analyticsLoading = true;
         window.gtag("consent", "default", deniedConsent);
-        window.gtag("consent", "update", acceptedConsent);
+        updateGoogleConsent();
 
         window.loadGa4Script(function () {
           analyticsLoading = false;
@@ -770,6 +878,7 @@
       }
 
       function showBanner() {
+        attributionCheckbox.checked = attributionConsent === "accepted";
         banner.hidden = false;
       }
 
@@ -779,18 +888,42 @@
         banner.hidden = true;
         if (value === "accepted") {
           if (analyticsLoading || analyticsReady) {
-            window.gtag("consent", "update", acceptedConsent);
+            updateGoogleConsent();
           } else {
             loadAnalytics();
           }
         } else if (analyticsLoading || analyticsReady) {
-          window.gtag("consent", "update", deniedConsent);
+          updateGoogleConsent();
         }
+      }
+
+      function chooseAttributionConsent(value) {
+        attributionConsent = value;
+        saveAttributionConsent(value);
+        if (value === "accepted") {
+          capturePendingGclid();
+        } else {
+          pendingGclidCandidate = "";
+          removeStoredGclid();
+        }
+        updateGoogleConsent();
+        banner.hidden = true;
       }
 
       function sendEvent(name, parameters) {
         if (consent !== "accepted" || !analyticsReady || navigator.onLine === false) return;
-        window.gtag("event", name, parameters);
+        var eventParameters = Object.assign({
+          page_location: window.location.origin + window.location.pathname
+        }, parameters || {});
+        delete eventParameters.gclid;
+        window.gtag("event", name, eventParameters);
+      }
+
+      function createOrderId() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          return window.crypto.randomUUID();
+        }
+        return "order-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
       }
 
       function resetDeliveryForm() {
@@ -802,6 +935,7 @@
         closeDeliveryButton.disabled = false;
         cancelDeliveryButton.disabled = false;
         deliverySubmitting = false;
+        deliveryOrderId = createOrderId();
       }
 
       function openDeliveryForm() {
@@ -841,7 +975,9 @@
         formData.set("estado", formData.get("estado").trim().toUpperCase());
         formData.set("_subject", "Dados para entrega do livro Os Ciclos de Deus");
         formData.set("_page", window.location.origin + window.location.pathname);
-        formData.set("_timestamp", new Date().toISOString());
+        formData.set("timestamp", new Date().toISOString());
+        formData.set("order_id", deliveryOrderId || createOrderId());
+        formData.set("gclid", getStoredGclid());
 
         var paymentRedirectStarted = false;
         var paymentUrl = "https://mpago.la/14LLatB";
@@ -879,6 +1015,14 @@
       });
 
       consent = readConsent();
+      attributionConsent = readAttributionConsent();
+      if (attributionConsent === "accepted") {
+        capturePendingGclid();
+      } else {
+        pendingGclidCandidate = attributionConsent === "rejected" ? "" : pendingGclidCandidate;
+        removeStoredGclid();
+      }
+      attributionCheckbox.checked = attributionConsent === "accepted";
       if (consent === "accepted") {
         loadAnalytics();
       } else if (consent !== "rejected") {
@@ -891,6 +1035,9 @@
       });
       rejectButton.addEventListener("click", function () {
         chooseConsent("rejected");
+      });
+      saveAttributionButton.addEventListener("click", function () {
+        chooseAttributionConsent(attributionCheckbox.checked ? "accepted" : "rejected");
       });
       settingsButton.addEventListener("click", function () {
         showBanner();
