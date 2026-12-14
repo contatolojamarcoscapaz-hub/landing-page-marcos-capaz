@@ -919,6 +919,31 @@
         window.gtag("event", name, eventParameters);
       }
 
+      // Registra a tentativa de abrir o pagamento, não uma compra concluída.
+      function openPhysicalCheckout(url) {
+        if (consent !== "accepted" || !analyticsReady || navigator.onLine === false) {
+          window.location.assign(url);
+          return;
+        }
+        var redirected = false;
+        var fallback;
+        function goToCheckout() {
+          if (redirected) return;
+          redirected = true;
+          window.clearTimeout(fallback);
+          window.location.assign(url);
+        }
+        fallback = window.setTimeout(goToCheckout, 700);
+        try {
+          sendEvent("physical_checkout_redirect", {
+            event_callback: goToCheckout,
+            event_timeout: 600
+          });
+        } catch (error) {
+          goToCheckout();
+        }
+      }
+
       function createOrderId() {
         if (window.crypto && typeof window.crypto.randomUUID === "function") {
           return window.crypto.randomUUID();
@@ -984,7 +1009,7 @@
         var redirectTimeout = window.setTimeout(function () {
           paymentRedirectStarted = true;
           deliveryStatus.textContent = "O envio está demorando. Abrindo o pagamento...";
-          window.location.assign(paymentUrl);
+          openPhysicalCheckout(paymentUrl);
         }, 5000);
 
         window.fetch(deliveryForm.action, {
@@ -999,7 +1024,7 @@
           window.clearTimeout(redirectTimeout);
           paymentRedirectStarted = true;
           sendEvent("physical_order_form_submit", {});
-          window.location.assign(paymentUrl);
+          openPhysicalCheckout(paymentUrl);
         }).catch(function () {
           if (paymentRedirectStarted) return;
 
