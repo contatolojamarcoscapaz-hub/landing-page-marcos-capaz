@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<title>QA de consentimento — simulação local</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;color:#211a16;background:#faf6f0}h1{font-size:1.8rem}.warning{padding:1rem;background:#8e1717;color:#fff;border-radius:8px;font-weight:700}.card{padding:1rem;margin:1rem 0;background:#fff;border:1px solid #ddd;border-radius:8px}button{min-height:44px;margin:.25rem;padding:.7rem 1rem;font-size:1rem;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f4f4;padding:1rem;border-radius:8px}#status{font-weight:700}.ok{color:#12612b}.bad{color:#a21b1b}small{color:#555}
+</style></head>
+<body>
+<p class="warning">SIMULAÇÃO LOCAL — sem Google tags, sem rede, sem formulário real, sem pedido/pagamento.</p>
+<h1>Teste da ordem de consentimento e GCLID</h1>
+<p>Este verificador modela uma abordagem segura: sem autorização de atribuição, tira o identificador fictício da URL <b>antes</b> de inicializar qualquer medição e não envia eventos ao destino Ads. Com autorização expressa, o linker simulado lê o identificador antes da limpeza. Nenhum hit sai deste navegador.</p>
+<div class="card"><b>Cenários:</b><br>
+<button id="both">1. Analytics + atribuição aceitos</button>
+<button id="analytics">2. Analytics aceito, atribuição recusada</button>
+<button id="neither">3. Analytics recusado</button>
+</div>
+<div class="card"><div id="status">Escolha um cenário para executar os testes.</div><div id="results"></div></div>
+<div class="card"><b>Registro local simulado</b><pre id="log">Ainda sem eventos simulados.</pre></div>
+<p><small>O painel abaixo é apenas um modelo funcional, não Tag Assistant, Google Analytics, Network/DevTools ou prova de atribuição real. Para validar produção, duplicar o fluxo e testar em propriedade/pixel isolado com tags de Ads realmente separadas e no Network.</small></p>
+<script>
+(function(){
+'use strict';
+var status=document.getElementById('status'), results=document.getElementById('results'), out=document.getElementById('log');
+var fakeGclid='TESTE-NAO-REAL-123';
+function run(mode){
+ var state={query:'?gclid='+fakeGclid, pending:fakeGclid, analytics:(mode==='both'||mode==='analytics'), ads:(mode==='both'), ad_storage:(mode==='both'?'granted':'denied'), events:[],adsHits:[],requests:[],linker:null,formAdvanced:false};
+ function clean(){state.query='';}
+ // Prova local de política: negar atribuição limpa o parâmetro antes do carregamento GA.
+ if(!state.ads){clean(); state.pending='';}
+ // O carregamento e o linker são apenas objetos JS locais: nenhum script é inserido.
+ if(state.analytics){
+   state.requests.push('SIMULADO: inicialização da tag GA4, URL sem gclid='+(!state.query.includes('gclid=')));
+   if(state.ads && state.pending){state.linker=state.pending;state.requests.push('SIMULADO: Conversion Linker leu '+state.linker+' sob ad_storage=granted');clean();}
+   state.events.push({destination:'GA4',event:'page_view',gclid_in_payload:false});
+ }
+ function submit(){
+   state.formAdvanced=true;
+   if(state.analytics){state.events.push({destination:'GA4',event:'physical_checkout_redirect',gclid_in_payload:false});}
+   if(state.ads){state.adsHits.push({destination:'Ads (simulado)',event:'physical_checkout_redirect',gclid:state.linker,ad_storage:state.ad_storage});}
+ }
+ submit();
+ var checks=[];
+ if(mode==='both'){
+   checks.push(['o linker simulado capturou o ID sintético somente após o aceite',state.linker===fakeGclid]);
+   checks.push(['URL limpa após captura simulada',state.query==='']);
+   checks.push(['evento de checkout GA4 simulado ocorreu uma vez',state.events.filter(function(x){return x.event==='physical_checkout_redirect'}).length===1]);
+   checks.push(['hit Ads simulado recebeu o ID com ad_storage granted',state.adsHits.length===1&&state.adsHits[0].gclid===fakeGclid&&state.adsHits[0].ad_storage==='granted']);
+ }else if(mode==='analytics'){
+   checks.push(['GCLID removido antes de inicializar Analytics',state.query===''&&state.pending==='']);
+   checks.push(['ad_storage permanece denied',state.ad_storage==='denied']);
+   checks.push(['checkout avança',state.formAdvanced]);
+   checks.push(['nenhum payload GA4/Ads contém GCLID',state.events.every(function(x){return !x.gclid_in_payload})&&state.adsHits.length===0]);
+   checks.push(['nenhum hit Ads simulado',state.adsHits.length===0]);
+ }else{
+   checks.push(['GCLID removido sem inicializar tags',state.query===''&&state.pending==='']);
+   checks.push(['nenhum evento de Analytics ou Ads',state.events.length===0&&state.adsHits.length===0]);
+   checks.push(['checkout avança mesmo com Analytics recusado',state.formAdvanced]);
+ }
+ var all=checks.every(function(x){return x[1]});
+ status.textContent=all?'Todos os testes simulados passaram.':'Um teste falhou.';
+ status.className=all?'ok':'bad';
+ results.innerHTML='<ul>'+checks.map(function(x){return '<li class="'+(x[1]?'ok':'bad')+'">'+(x[1]?'PASS':'FAIL')+' — '+x[0]+'</li>'}).join('')+'</ul>';
+ out.textContent=JSON.stringify({scenario:mode,consent:{analytics:state.analytics,ad_storage:state.ad_storage,ad_user_data:'denied',ad_personalization:'denied'},url_query_after_policy:state.query,simulated_requests:state.requests,GA4_events:state.events,Ads_hits:state.adsHits,checkout_advanced:state.formAdvanced,real_network_requests:0},null,2);
+}
+document.getElementById('both').addEventListener('click',function(){run('both')});
+document.getElementById('analytics').addEventListener('click',function(){run('analytics')});
+document.getElementById('neither').addEventListener('click',function(){run('neither')});
+}());
+</script>
+</body></html>
